@@ -1,0 +1,3715 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RWD INFORMATION TECHNOLOGY OFFICER HUB</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom scrollbars and smooth card entrance transitions */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(100, 116, 139, 0.58);
+    }
+    .glass-bar {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    .anim-card {
+      animation: fadeSlideUp 0.18s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased selection:bg-indigo-600 selection:text-white min-h-screen flex flex-col">
+
+  <!-- Top Navigation & Status Header -->
+  <header id="top" class="sticky top-0 z-40 glass-bar bg-slate-900/95 text-white border-b border-slate-800 shadow-sm">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+
+      <!-- Left: Mobile Left Drawer Trigger + Brand Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="openLeftDrawerBtn" type="button" aria-label="Open Channels and Connections Drawer"
+          class="lg:hidden p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+
+        <a href="#top" class="flex items-center gap-2.5 min-w-0 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-600 to-blue-800 flex items-center justify-center font-mono font-extrabold text-xs tracking-tight text-white shadow-md shadow-indigo-950/60 shrink-0 group-hover:scale-105 transition">
+            ITO
+          </div>
+          <div class="min-w-0 leading-tight">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="font-extrabold text-xs sm:text-base lg:text-lg tracking-tight text-white truncate">
+                RWD INFORMATION TECHNOLOGY OFFICER HUB
+              </span>
+              <span class="hidden 2xl:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-cyan-500/15 text-cyan-300 border border-cyan-400/30 shrink-0">
+                IT Operations &amp; Communications
+              </span>
+            </div>
+            <p class="hidden sm:block text-[11px] text-slate-400 truncate">
+              IT Operations &amp; Communications • Real-Time Sync &amp; Officer Dispatch
+            </p>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Search Box + Active Hub Room Code -->
+      <div class="hidden md:flex items-center gap-2 flex-1 max-w-md">
+        <div class="relative flex-1">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+          </svg>
+          <input id="desktopSearchInput" type="text" placeholder="Search incidents, #channels, @handles..."
+            class="w-full pl-9 pr-3 py-1.5 rounded-xl bg-slate-800/90 border border-slate-700 text-xs sm:text-sm text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-cyan-500 transition" />
+        </div>
+        <button id="headerRoomSwitchBtn" type="button" title="Switch or Share Hub Room"
+          class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-mono font-semibold text-cyan-300 flex items-center gap-1.5 shrink-0 transition">
+          <span class="w-2 h-2 rounded-full bg-cyan-400"></span>
+          <span id="headerRoomCode">RWD-IT-OPS</span>
+        </button>
+      </div>
+
+      <!-- Right: Sync Pill, Admin Pill, Share Hub, Firebase Config, Admin/Profile, Mobile Chat Drawer -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="syncStatusPillBtn" type="button" title="Firestore Sync Status / Configure Firebase"
+          class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-amber-500/15 text-amber-200 border-amber-400/30 hover:bg-amber-500/25">
+          <span id="syncStatusDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+          <span id="syncStatusText" class="hidden sm:inline">Local Demo Mode</span>
+        </button>
+
+        <button id="headerAdminPillBtn" type="button" title="Manage Sir Ben Admin Mode & Officer Profile"
+          class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700">
+          <span id="headerAdminDot" class="w-2 h-2 rounded-full bg-slate-400"></span>
+          <span id="headerAdminPillText">Officer View (Delete Locked)</span>
+        </button>
+
+        <button id="openShareModalBtn" type="button"
+          class="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/>
+          </svg>
+          <span class="hidden md:inline">Share Hub</span>
+        </button>
+
+        <button id="openFirebaseModalBtn" type="button" title="Firebase Config"
+          class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/>
+          </svg>
+        </button>
+
+        <button id="openAdminProfileModalBtn" type="button"
+          class="flex items-center gap-2 pl-1.5 pr-2.5 py-1 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 transition">
+          <div id="headerAvatar" class="w-7 h-7 rounded-lg bg-gradient-to-tr from-cyan-400 to-indigo-500 text-slate-950 font-mono font-extrabold text-xs flex items-center justify-center">
+            SC
+          </div>
+          <div class="hidden xl:block text-left leading-tight">
+            <div id="headerUserName" class="text-xs font-semibold text-white max-w-[115px] truncate">SirBen Cali</div>
+            <div id="headerUserRole" class="text-[10px] text-cyan-300 truncate max-w-[115px]">IT Officer</div>
+          </div>
+          <span class="text-xs font-semibold text-slate-200 hidden sm:inline xl:hidden">Admin / Profile</span>
+        </button>
+
+        <button id="openRightDrawerBtn" type="button" aria-label="Open Direct Officer Chat"
+          class="xl:hidden relative p-2 rounded-xl bg-indigo-600/25 hover:bg-indigo-600/35 border border-indigo-400/30 text-indigo-200 transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span id="mobileUnreadBadge" class="hidden -top-1 -right-1 absolute w-4 h-4 rounded-full bg-rose-500 text-[10px] font-bold text-white flex items-center justify-center">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Three-Column Responsive Workspace -->
+  <div class="max-w-[1440px] w-full mx-auto flex-1 px-3 sm:px-6 py-4 sm:py-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT SIDEBAR (3 cols on lg+): IT Channels, Quick Stats, Colleagues & Connection Requests -->
+    <aside id="leftSidebarDesktop" class="hidden lg:block lg:col-span-3 space-y-4 lg:sticky lg:top-20">
+      <!-- Officer Identity, Room & Delete Permission Summary -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-3">
+        <div class="flex items-start justify-between gap-2">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="sidebarAvatar" class="w-11 h-11 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-mono font-bold text-sm flex items-center justify-center shrink-0">
+              SC
+            </div>
+            <div class="min-w-0">
+              <h2 id="sidebarUserName" class="font-bold text-slate-900 text-sm truncate">SirBen Cali</h2>
+              <p id="sidebarUserRole" class="text-xs font-medium text-indigo-600 truncate">IT Officer</p>
+              <p id="sidebarUserHandle" class="text-[11px] font-mono text-slate-500 truncate">@sirben.cali</p>
+            </div>
+          </div>
+          <button id="sidebarEditProfileBtn" type="button"
+            class="text-xs font-semibold text-slate-700 hover:text-indigo-700 px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-indigo-50 transition shrink-0">
+            Admin / Profile
+          </button>
+        </div>
+
+        <div id="sidebarPermissionBanner" class="px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 flex items-center justify-between gap-2">
+          <span id="sidebarPermissionText" class="truncate">Officer View (Delete Locked)</span>
+          <button id="sidebarQuickAdminBtn" type="button" class="text-indigo-700 hover:underline font-sans font-bold shrink-0">
+            Unlock
+          </button>
+        </div>
+
+        <div class="pt-2 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
+          <div class="min-w-0">
+            <span class="text-[10px] uppercase tracking-wider font-bold text-slate-400 block">Hub Room</span>
+            <span id="sidebarRoomCode" class="font-mono font-bold text-slate-800 truncate block">RWD-IT-OPS</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="sidebarRoomBtn" type="button" class="px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold transition">
+              Room
+            </button>
+            <button id="sidebarShareBtn" type="button" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+              Share
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IT Operations Channels Navigation -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3">
+        <div class="px-2 py-1.5 flex items-center justify-between">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">IT Operations Channels</span>
+          <span id="sidebarTotalPostsBadge" class="text-[11px] font-mono font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600">0</span>
+        </div>
+        <nav id="channelNavList" class="mt-1 space-y-1"></nav>
+      </div>
+
+      <!-- Quick Operations Stats -->
+      <div class="bg-gradient-to-br from-slate-900 via-slate-900 to-indigo-950 text-white rounded-2xl p-4 shadow-sm border border-slate-800 space-y-3">
+        <div class="flex items-center justify-between">
+          <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-300">Operations Telemetry</span>
+          <span id="snapshotRoomCode" class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-400/30">RWD-IT-OPS</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <div id="statPostsCount" class="text-base font-mono font-extrabold text-white">0</div>
+            <div class="text-[10px] text-slate-300">Dispatches</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <div id="statFriendsCount" class="text-base font-mono font-extrabold text-emerald-300">0</div>
+            <div class="text-[10px] text-slate-300">Connected</div>
+          </div>
+          <div class="bg-white/5 rounded-xl p-2 border border-white/10">
+            <div id="statRequestsCount" class="text-base font-mono font-extrabold text-amber-300">0</div>
+            <div class="text-[10px] text-slate-300">Requests</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Colleagues / Connection Requests Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 space-y-3">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 class="font-bold text-slate-900 text-sm truncate">Colleagues &amp; Requests</h2>
+            <span id="incomingReqPill" class="hidden px-2 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-100 text-rose-700">0</span>
+          </div>
+          <button id="openAddColleagueBtn" type="button"
+            class="text-xs font-semibold text-indigo-600 hover:text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-2.5 py-1 rounded-lg transition shrink-0">
+            + Request
+          </button>
+        </div>
+
+        <div class="grid grid-cols-3 gap-1 bg-slate-100 p-1 rounded-xl text-xs font-semibold">
+          <button type="button" data-col-tab="requests" class="colleague-tab-btn py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs transition">
+            Requests
+          </button>
+          <button type="button" data-col-tab="connected" class="colleague-tab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+            Connected
+          </button>
+          <button type="button" data-col-tab="officers" class="colleague-tab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">
+            Officers
+          </button>
+        </div>
+
+        <div id="colleaguesPanelList" class="max-h-60 overflow-y-auto space-y-2 pr-0.5"></div>
+      </section>
+    </aside>
+
+    <!-- CENTER STREAM (6 cols on lg+): Mobile Controls, Post Composer, Filter Bar, Live IT Feed -->
+    <main class="lg:col-span-6 space-y-4 min-w-0">
+
+      <!-- Mobile Search, Room & Admin/Profile Bar -->
+      <div class="flex flex-wrap md:hidden items-center gap-2">
+        <div class="relative flex-1 min-w-[160px]">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z"/>
+          </svg>
+          <input id="mobileSearchInput" type="text" placeholder="Search incidents, #channels..."
+            class="w-full pl-9 pr-3 py-2 rounded-xl bg-white border border-slate-200 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <button id="mobileRoomBtn" type="button"
+          class="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-mono font-bold text-indigo-700 shrink-0">
+          RWD-IT-OPS
+        </button>
+        <button id="mobileAdminBtn" type="button"
+          class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-semibold shrink-0">
+          Admin / Profile
+        </button>
+      </div>
+
+      <!-- IT Post Composer (Category + Priority + Pin + Photo Attachment) -->
+      <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5">
+        <div class="flex items-start gap-3">
+          <div id="composerAvatar" class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-cyan-500 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+            SC
+          </div>
+          <div class="flex-1 min-w-0 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="text-xs text-slate-500 truncate">
+                Posting as <strong id="composerAuthorName" class="text-slate-800">SirBen Cali</strong>
+                <span id="composerAuthorRole" class="ml-1 px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-semibold text-[11px]">IT Officer</span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                <select id="composerCategorySelect" aria-label="Post Category"
+                  class="text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl px-2.5 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="Incident">Incident</option>
+                  <option value="Network">Network</option>
+                  <option value="Helpdesk">Helpdesk</option>
+                  <option value="Deployment">Deployment</option>
+                  <option value="Security">Security</option>
+                  <option value="General">General</option>
+                </select>
+
+                <select id="composerPrioritySelect" aria-label="Post Priority"
+                  class="text-xs font-semibold bg-slate-100 hover:bg-slate-200/80 text-slate-700 rounded-xl px-2.5 py-1.5 border border-slate-200 focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                  <option value="P3 Normal">P3 Normal</option>
+                  <option value="P2 High">P2 High</option>
+                  <option value="P1 Critical">P1 Critical</option>
+                </select>
+
+                <label class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 cursor-pointer select-none bg-slate-50 px-2.5 py-1.5 rounded-xl border border-slate-200">
+                  <input id="composerPinCheckbox" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+                  <span>Pin</span>
+                </label>
+              </div>
+            </div>
+
+            <textarea id="composerContentInput" rows="3" placeholder="Share an incident status, network update, ticket escalation, deployment log, or security alert..."
+              class="w-full rounded-xl bg-slate-50 hover:bg-slate-100/60 focus:bg-white border border-slate-200 p-3 text-sm text-slate-800 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 transition resize-none"></textarea>
+
+            <!-- Photo Attachment Dropzone + Sample IT Photos + Caption -->
+            <div id="composerDropZone" class="rounded-xl border border-dashed border-slate-300 bg-slate-50/75 p-2.5 space-y-2.5 transition">
+              <div id="composerPhotoPreviewBox" class="hidden space-y-2">
+                <div class="relative">
+                  <img id="composerPhotoPreviewImg" src="" alt="Attached photo preview" class="w-full max-h-64 object-cover rounded-xl border border-slate-200" />
+                  <button id="removeComposerPhotoBtn" type="button" title="Remove photo"
+                    class="absolute top-2 right-2 w-8 h-8 rounded-full bg-slate-900/80 hover:bg-rose-600 text-white flex items-center justify-center shadow transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                  </button>
+                </div>
+                <input id="composerPhotoCaptionInput" type="text" maxlength="120" placeholder="Optional photo caption (e.g., Core Switch B link diagnostics)..."
+                  class="w-full px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-700 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+              </div>
+
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 text-xs font-semibold cursor-pointer transition">
+                    <svg class="w-4 h-4 text-indigo-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                    </svg>
+                    <span>Attach Photo</span>
+                    <input id="composerPhotoFileInput" type="file" accept="image/*" class="hidden" />
+                  </label>
+
+                  <button type="button" data-preset="rack"
+                    class="preset-photo-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600 transition">
+                    + Rack Photo
+                  </button>
+                  <button type="button" data-preset="topology"
+                    class="preset-photo-btn px-2.5 py-1.5 rounded-xl bg-white hover:bg-slate-100 border border-slate-200 text-[11px] font-medium text-slate-600 transition">
+                    + Topology Photo
+                  </button>
+                </div>
+
+                <button id="publishPostBtn" type="button"
+                  class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 active:scale-[0.99] text-white text-xs sm:text-sm font-semibold shadow-sm transition">
+                  Publish Post
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Category Filter Strip -->
+      <div class="flex items-center justify-between gap-2 overflow-x-auto pb-1">
+        <div id="categoryFilterPills" class="flex items-center gap-1.5 shrink-0"></div>
+        <button id="resetFiltersBtn" type="button" class="hidden text-xs font-semibold text-indigo-600 hover:underline shrink-0 px-2">
+          Clear Filters
+        </button>
+      </div>
+
+      <!-- Live IT Feed Stream -->
+      <div id="feedStreamList" class="space-y-4"></div>
+    </main>
+
+    <!-- RIGHT SIDEBAR (3 cols on lg+): Direct Officer Chat + Active Room/Channel Context -->
+    <aside id="rightPanelDesktop" class="hidden xl:block xl:col-span-3 space-y-4 xl:sticky xl:top-20">
+
+      <!-- Active Room & Channel Info Card -->
+      <div class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-3.5 flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Active Room &amp; Channel</div>
+          <div class="text-xs font-mono font-bold text-slate-800 truncate mt-0.5">
+            <span id="rightRoomLabel">RWD-IT-OPS</span> • <span id="rightChannelLabel" class="text-indigo-600">#all-ops</span>
+          </div>
+        </div>
+        <span id="rightSyncTag" class="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 shrink-0">
+          LOCAL
+        </span>
+      </div>
+
+      <!-- Direct Officer Chat Panel -->
+      <section class="bg-white rounded-2xl border border-slate-200/90 shadow-sm overflow-hidden flex flex-col h-[540px]">
+        <div class="p-3.5 border-b border-slate-100 bg-slate-50/80 space-y-2">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-bold text-slate-900 text-sm">Direct Officer Chat</h2>
+            <label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 cursor-pointer select-none">
+              <input id="friendsOnlyToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" />
+              <span>Connected Only</span>
+            </label>
+          </div>
+          <div id="chatContactStrip" class="flex items-center gap-1.5 overflow-x-auto pb-0.5"></div>
+        </div>
+
+        <div id="activeChatHeaderBar" class="px-3.5 py-2 bg-indigo-50/60 border-b border-indigo-100/80 flex items-center justify-between text-xs"></div>
+
+        <div id="chatThreadBox" class="flex-1 overflow-y-auto p-3.5 space-y-3 bg-slate-50/40"></div>
+
+        <div id="chatPhotoPreviewBar" class="hidden px-3 py-2 bg-slate-100 border-t border-slate-200 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <img id="chatPhotoPreviewThumb" src="" alt="Chat photo attachment" class="w-10 h-10 rounded-lg object-cover border border-slate-300 shrink-0" />
+            <span class="text-xs font-medium text-slate-700 truncate">Photo attached to message</span>
+          </div>
+          <button id="clearChatPhotoBtn" type="button" class="text-xs font-semibold text-rose-600 hover:underline shrink-0">
+            Remove
+          </button>
+        </div>
+
+        <form id="chatComposerForm" class="p-2.5 border-t border-slate-200 bg-white flex items-center gap-1.5">
+          <label title="Attach picture to direct message" class="p-2 rounded-xl hover:bg-slate-100 text-slate-600 hover:text-indigo-600 cursor-pointer transition shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+            </svg>
+            <input id="chatPhotoFileInput" type="file" accept="image/*" class="hidden" />
+          </label>
+          <input id="chatMessageInput" type="text" placeholder="Message an IT officer..." autocomplete="off"
+            class="flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-100 focus:bg-white border border-transparent focus:border-indigo-500 text-xs sm:text-sm text-slate-800 focus:outline-none transition" />
+          <button type="submit"
+            class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shrink-0">
+            Send
+          </button>
+        </form>
+      </section>
+    </aside>
+  </div>
+
+  <!-- Mobile Left Drawer (Channels, Stats & Colleagues/Requests) -->
+  <div id="mobileLeftDrawer" class="fixed inset-0 z-50 hidden lg:hidden">
+    <div id="mobileLeftBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-2xs"></div>
+    <div class="relative w-80 max-w-[88vw] h-full bg-slate-100 shadow-2xl p-4 overflow-y-auto space-y-4 anim-card">
+      <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200">
+        <span class="font-bold text-slate-900 text-xs">Channels &amp; Connections</span>
+        <button id="closeMobileLeftBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobileLeftMount" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- Mobile Right Drawer (Direct Officer Chat) -->
+  <div id="mobileRightDrawer" class="fixed inset-0 z-50 hidden xl:hidden">
+    <div id="mobileRightBackdrop" class="fixed inset-0 bg-slate-950/60 backdrop-blur-2xs"></div>
+    <div class="relative ml-auto w-96 max-w-[92vw] h-full bg-slate-100 shadow-2xl p-4 overflow-y-auto space-y-3 anim-card">
+      <div class="flex items-center justify-between bg-white px-4 py-2.5 rounded-2xl border border-slate-200">
+        <span class="font-bold text-slate-900 text-xs">Direct Officer Chat</span>
+        <button id="closeMobileRightBtn" type="button" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="mobileRightMount" class="space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Share Hub & Room Switcher Modal -->
+  <div id="shareHubModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-2xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden anim-card">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Share Hub &amp; Switch Room</h3>
+          <p class="text-xs text-slate-400">Share this room link (?room= and #room=) with IT officers</p>
+        </div>
+        <button id="closeShareHubBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Hub Room Code</label>
+          <div class="flex gap-2">
+            <input id="modalRoomCodeInput" type="text" maxlength="24"
+              class="flex-1 px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm font-bold text-slate-900 uppercase focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            <button id="copyRoomCodeBtn" type="button" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+              Copy Code
+            </button>
+            <button id="switchRoomBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+              Join Room
+            </button>
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Shareable Hub Link</label>
+          <div class="flex gap-2">
+            <input id="shareableUrlInput" type="text" readonly
+              class="flex-1 px-3 py-2 rounded-xl bg-slate-50 border border-slate-200 font-mono text-xs text-slate-700" />
+            <button id="copyShareUrlBtn" type="button" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">
+              Copy Link
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <span class="text-[11px] text-slate-500">Connect Firebase Config for multi-device live sync.</span>
+          <button id="nativeShareHubBtn" type="button" class="px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold">
+            Share Link
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin & Profile Modal (Officer Profile + Sir Ben Admin Verification + Room Reset) -->
+  <div id="adminProfileModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-2xs">
+    <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200 overflow-hidden max-h-[92vh] overflow-y-auto anim-card">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between sticky top-0 z-10">
+        <div>
+          <h3 class="font-bold text-base">Officer Profile &amp; Sir Ben Admin Control</h3>
+          <p class="text-xs text-slate-400">Set your officer identity and verify Sir Ben delete privileges</p>
+        </div>
+        <button id="closeAdminProfileModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="p-5 space-y-5">
+        <!-- Current Permission Banner -->
+        <div id="modalAdminStatusBanner" class="p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-700">
+          Officer View (Delete Locked)
+        </div>
+
+        <!-- Officer Profile Form -->
+        <form id="profileSettingsForm" class="space-y-3 border-b border-slate-200 pb-4">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">1. Officer Profile</h4>
+            <button id="fillSirBenProfileBtn" type="button"
+              class="text-xs font-semibold px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
+              Set Sir Ben (@sir.ben)
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Officer Name</label>
+              <input id="profileNameInput" type="text" required maxlength="40"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">IT Role</label>
+              <input id="profileRoleInput" type="text" required maxlength="36" placeholder="e.g., IT Officer, SysAdmin"
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">@Handle</label>
+            <input id="profileHandleInput" type="text" required maxlength="28" placeholder="@sirben.cali"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+
+          <div class="flex justify-end">
+            <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+              Save Officer Profile
+            </button>
+          </div>
+        </form>
+
+        <!-- Sir Ben Admin Verification Form -->
+        <form id="sirBenVerifyForm" class="space-y-3 border-b border-slate-200 pb-4">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">2. Sir Ben Admin Verification</h4>
+            <span class="text-[11px] font-mono bg-amber-100 text-amber-900 px-2 py-0.5 rounded">Passkey: RWD-BEN-ADMIN</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Admin Name</label>
+              <input id="adminNameInput" type="text" value="Sir Ben" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Admin Handle</label>
+              <input id="adminHandleInput" type="text" value="@sir.ben" required
+                class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm text-indigo-700 focus:outline-none focus:ring-2 focus:ring-amber-500" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-600 mb-1">Admin Passkey</label>
+            <input id="adminPasskeyInput" type="password" required placeholder="Enter RWD-BEN-ADMIN"
+              class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm focus:outline-none focus:ring-2 focus:ring-amber-500" />
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <button id="lockAdminBtn" type="button"
+              class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+              Lock to Officer View
+            </button>
+            <button type="submit"
+              class="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-semibold transition">
+              Verify Sir Ben Admin
+            </button>
+          </div>
+        </form>
+
+        <!-- Sir Ben Admin Room Reset Action -->
+        <div class="space-y-2">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase tracking-wider text-rose-700">3. Reset Current Room Data</h4>
+            <span id="resetRoomCodeBadge" class="text-xs font-mono font-bold text-slate-600">RWD-IT-OPS</span>
+          </div>
+          <button id="resetRoomDataBtn" type="button"
+            class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition">
+            Reset Room Data (Sir Ben Admin Only)
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Send Colleague Connection Request Modal -->
+  <div id="addColleagueModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-2xs">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden anim-card">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Send Connection Request</h3>
+          <p class="text-xs text-slate-400">Connect with an IT officer by name and @handle</p>
+        </div>
+        <button id="closeAddColleagueBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <form id="addColleagueForm" class="p-5 space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Officer Name</label>
+          <input id="colleagueNameInput" type="text" required maxlength="40" placeholder="e.g., Dana Reyes"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">IT Role</label>
+          <input id="colleagueRoleInput" type="text" maxlength="32" placeholder="e.g., Cloud & Infra Officer"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">@Handle</label>
+          <input id="colleagueHandleInput" type="text" required maxlength="28" placeholder="@dana.ito"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 font-mono text-sm text-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-600 mb-1">Request Message</label>
+          <input id="colleagueNoteInput" type="text" maxlength="90" placeholder="Syncing on incident bridge and ticket queue."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button id="cancelAddColleagueBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold">
+            Cancel
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+            Send Request
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase Firestore Configuration Modal -->
+  <div id="firebaseConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-2xs">
+    <div class="bg-white rounded-2xl max-w-xl w-full shadow-2xl border border-slate-200 overflow-hidden anim-card">
+      <div class="px-5 py-4 bg-slate-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Firebase Firestore Configuration</h3>
+          <p class="text-xs text-slate-400">Paste JSON or JS firebaseConfig for Real-Time Sync or use Local Demo Mode</p>
+        </div>
+        <button id="closeFirebaseModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-800 text-slate-300">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-3.5">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold text-slate-600">Firebase Web Config (JSON or JS Object)</label>
+          <button id="insertFirebaseTemplateBtn" type="button" class="text-xs font-semibold text-indigo-600 hover:underline">
+            Insert Config Template
+          </button>
+        </div>
+        <textarea id="firebaseConfigTextarea" rows="7" placeholder='{
+  "apiKey": "AIza...",
+  "authDomain": "your-project.firebaseapp.com",
+  "projectId": "your-project-id",
+  "storageBucket": "your-project.appspot.com",
+  "messagingSenderId": "123456789",
+  "appId": "1:123456789:web:abcdef"
+}'
+          class="w-full p-3 rounded-xl border border-slate-300 font-mono text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        <p id="firebaseStatusMsg" class="text-xs text-slate-500"></p>
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+          <button id="activateLocalDemoBtn" type="button"
+            class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Use Local Demo Mode
+          </button>
+          <button id="connectFirebaseBtn" type="button"
+            class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">
+            Save &amp; Connect Real-Time Sync
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox Viewer Modal -->
+  <div id="photoLightboxModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/90 backdrop-blur-2xs">
+    <button id="closeLightboxBtn" type="button" aria-label="Close Full-Screen Photo Viewer"
+      class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+    <div class="max-w-4xl w-full max-h-[88vh] flex flex-col items-center justify-center gap-2.5">
+      <img id="lightboxImageEl" src="" alt="Full-screen IT photo attachment" class="max-w-full max-h-[80vh] object-contain rounded-xl shadow-2xl" />
+      <p id="lightboxCaptionEl" class="text-xs font-mono text-slate-200 text-center px-3"></p>
+    </div>
+  </div>
+
+  <!-- Toast Stack -->
+  <div id="toastStack" class="fixed bottom-4 right-4 z-[70] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
+
+  <!-- Application Module: Firebase Firestore v11.6.1 + Local Demo Mode Fallback -->
+  <script type="module">
+    import { initializeApp, getApps, deleteApp } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js';
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      query,
+      orderBy,
+      serverTimestamp
+    } from 'https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js';
+
+    // =========================================================================
+    // 1. CONSTANTS & PRESET IT ASSETS
+    // =========================================================================
+    const STORAGE_KEYS = {
+      PROFILE: 'rwd_ito_hub_profile_v2',
+      ADMIN_SESSION: 'rwd_ito_hub_sir_ben_session_v2',
+      FIREBASE_CFG: 'rwd_ito_hub_firebase_cfg_v2',
+      ROOM_PREFIX: 'rwd_ito_hub_room_data_v2_',
+      ALERTS: 'rwd_ito_hub_alerts_v1',
+      CONVO_STATE: 'rwd_ito_hub_convo_state_v1'
+    };
+
+    const SIR_BEN_PASSKEY = 'RWD-BEN-ADMIN';
+
+    const CHANNELS = [
+      { id: 'all-ops', label: '#all-ops', category: 'All' },
+      { id: 'incidents', label: '#incidents', category: 'Incident' },
+      { id: 'network-infra', label: '#network-infra', category: 'Network' },
+      { id: 'helpdesk-tickets', label: '#helpdesk-tickets', category: 'Helpdesk' },
+      { id: 'deployments', label: '#deployments', category: 'Deployment' },
+      { id: 'security-alerts', label: '#security-alerts', category: 'Security' }
+    ];
+
+    const FILTER_CATEGORIES = ['All', 'Incident', 'Network', 'Helpdesk', 'Deployment', 'Security', 'General'];
+
+    const REACTIONS = [
+      { key: 'ack', label: 'ACK', emoji: '✅' },
+      { key: 'like', label: 'Like', emoji: '👍' },
+      { key: 'alert', label: 'Alert', emoji: '🚨' },
+      { key: 'thanks', label: 'Thanks', emoji: '🙏' }
+    ];
+
+    const SAMPLE_PHOTOS = {
+      rack: buildPresetGraphic(
+        'SERVER RACK B-02 DIAGNOSTIC',
+        'Dual PSU Active • Ambient 20.8°C • Uptime 99.99%',
+        '#0f172a',
+        '#1d4ed8'
+      ),
+      topology: buildPresetGraphic(
+        'CORE SWITCH & VLAN TOPOLOGY',
+        'Trunk Latency 1.1ms • Link Aggregation Healthy',
+        '#1e1b4b',
+        '#0e7490'
+      )
+    };
+
+    function buildPresetGraphic(title, subtitle, startHex, endHex) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="840" height="440" viewBox="0 0 840 440">
+        <defs>
+          <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="${startHex}"/>
+            <stop offset="100%" stop-color="${endHex}"/>
+          </linearGradient>
+        </defs>
+        <rect width="840" height="440" fill="url(#g)"/>
+        <rect x="42" y="42" width="756" height="356" rx="22" fill="rgba(15,23,42,0.42)" stroke="rgba(148,163,184,0.34)"/>
+        <circle cx="82" cy="82" r="7" fill="#22d3ee"/>
+        <circle cx="106" cy="82" r="7" fill="#34d399"/>
+        <circle cx="130" cy="82" r="7" fill="#fbbf24"/>
+        <text x="74" y="182" fill="#ffffff" font-family="Inter,Arial,sans-serif" font-size="35" font-weight="800">${escapeXml(title)}</text>
+        <text x="74" y="232" fill="#cbd5e1" font-family="JetBrains Mono,monospace" font-size="19">${escapeXml(subtitle)}</text>
+        <text x="74" y="348" fill="#67e8f9" font-family="JetBrains Mono,monospace" font-size="15">RWD INFORMATION TECHNOLOGY OFFICER HUB • SAMPLE SNAPSHOT</text>
+      </svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    function escapeXml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeRoom(raw) {
+      const cleaned = String(raw || 'RWD-IT-OPS')
+        .toUpperCase()
+        .replace(/[^A-Z0-9-]/g, '')
+        .slice(0, 24);
+      return cleaned || 'RWD-IT-OPS';
+    }
+
+    function normalizeHandle(raw) {
+      const cleaned = String(raw || '@alex.ito')
+        .trim()
+        .toLowerCase()
+        .replace(/^@+/, '')
+        .replace(/[^a-z0-9._]/g, '')
+        .slice(0, 24);
+      return `@${cleaned || 'sirben.cali'}`;
+    }
+
+    function getInitials(name) {
+      const parts = String(name || 'AR').trim().split(/\s+/);
+      return ((parts[0]?.[0] || '') + (parts[1]?.[0] || parts[0]?.[1] || '')).toUpperCase() || 'AR';
+    }
+
+    function formatRelativeTime(ts) {
+      const sec = Math.max(1, Math.floor((Date.now() - (ts || Date.now())) / 1000));
+      if (sec < 60) return `${sec}s ago`;
+      const min = Math.floor(sec / 60);
+      if (min < 60) return `${min}m ago`;
+      const hr = Math.floor(min / 60);
+      if (hr < 24) return `${hr}h ago`;
+      return `${Math.floor(hr / 24)}d ago`;
+    }
+
+    function isSirBenIdentity(name, handle) {
+      const h = normalizeHandle(handle || '');
+      const n = String(name || '').trim().toLowerCase();
+      return h === '@sir.ben' || h === '@ben' || h === '@sirben.cali' || n === 'sir ben' || n === 'sirben cali' || n.startsWith('sir ben ') || n.startsWith('sirben cali ');
+    }
+
+    function readRoomFromLocation() {
+      try {
+        const u = new URL(window.location.href);
+        const q = u.searchParams.get('room');
+        if (q) return normalizeRoom(q);
+        const hMatch = (u.hash || '').match(/room=([A-Za-z0-9-]+)/i);
+        if (hMatch && hMatch[1]) return normalizeRoom(hMatch[1]);
+      } catch (_) {}
+      return 'RWD-IT-OPS';
+    }
+
+    function loadProfile() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.PROFILE);
+        if (raw) {
+          const p = JSON.parse(raw);
+          return {
+            name: String(p.name || 'SirBen Cali').trim() || 'SirBen Cali',
+            role: String(p.role || 'IT Officer').trim() || 'IT Officer',
+            handle: normalizeHandle(p.handle || '@sirben.cali')
+          };
+        }
+      } catch (_) {}
+      return { name: 'SirBen Cali', role: 'IT Officer', handle: '@sirben.cali' };
+    }
+
+    function saveProfile(profile) {
+      try {
+        localStorage.setItem(STORAGE_KEYS.PROFILE, JSON.stringify(profile));
+      } catch (_) {}
+    }
+
+    function loadAdminSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ADMIN_SESSION);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        return Boolean(parsed && parsed.isSirBenAdmin === true && parsed.passkey === SIR_BEN_PASSKEY);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function saveAdminSession(isSirBenAdmin) {
+      try {
+        if (isSirBenAdmin) {
+          localStorage.setItem(STORAGE_KEYS.ADMIN_SESSION, JSON.stringify({
+            isSirBenAdmin: true,
+            passkey: SIR_BEN_PASSKEY,
+            ts: Date.now()
+          }));
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.ADMIN_SESSION);
+        }
+      } catch (_) {}
+    }
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDE3PaVks4lkvcnKX2ekXbGMUW--qJvE04",
+      authDomain: "rwd-it-group.firebaseapp.com",
+      projectId: "rwd-it-group",
+      storageBucket: "rwd-it-group.firebasestorage.app",
+      messagingSenderId: "397005949715",
+      appId: "1:397005949715:web:637b601ddba43ee373e8e6",
+      measurementId: "G-BQMQD1XCP5"
+    };
+
+    function loadFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.FIREBASE_CFG);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && parsed.apiKey && parsed.projectId) return parsed;
+        }
+      } catch (_) {}
+      return { ...DEFAULT_FIREBASE_CONFIG };
+    }
+
+    // =========================================================================
+    // 2. APPLICATION STATE & STRICT DELETE PERMISSION GUARD
+    // =========================================================================
+    const initialProfile = loadProfile();
+    const initialAdmin = loadAdminSession() && isSirBenIdentity(initialProfile.name, initialProfile.handle);
+
+    const state = {
+      profile: initialProfile,
+      isSirBenAdmin: initialAdmin,
+      roomCode: readRoomFromLocation(),
+      activeChannelId: 'all-ops',
+      activeCategory: 'All',
+      searchQuery: '',
+      colleagueTab: 'requests', // 'requests' | 'connected' | 'officers'
+      connectedOnlyChat: false,
+      activePeerHandle: '',
+      composerPhoto: null,
+      chatPhoto: null,
+      commentPhotos: {}, // { [postId]: dataUrl }
+      openCommentDrawers: new Set(),
+      posts: [],
+      connections: [],
+      directMessages: [],
+      activeOfficers: {}, // { [handle]: { name, role, handle, lastSeen } }
+      sync: {
+        mode: 'local', // 'local' | 'firebase'
+        db: null,
+        unsubs: [],
+        broadcastChannel: null,
+        presenceTimer: null
+      },
+      alerts: {
+        soundEnabled: true,
+        browserNotifEnabled: true,
+        seenPostIds: new Set(),
+        seenMsgIds: new Set(),
+        initializedPosts: false,
+        initializedMsgs: false,
+        audioCtx: null,
+        unreadTitleTimer: null,
+        baseTitle: document.title || 'RWD INFORMATION TECHNOLOGY OFFICER HUB'
+      }
+    };
+
+    function loadAlertSettings() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.ALERTS);
+        if (raw) {
+          const p = JSON.parse(raw);
+          state.alerts.soundEnabled = p.soundEnabled !== false;
+          state.alerts.browserNotifEnabled = p.browserNotifEnabled !== false;
+        }
+      } catch (_) {}
+    }
+
+    function saveAlertSettings() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.ALERTS, JSON.stringify({
+          soundEnabled: Boolean(state.alerts.soundEnabled),
+          browserNotifEnabled: Boolean(state.alerts.browserNotifEnabled)
+        }));
+      } catch (_) {}
+    }
+
+    function ensureAlertButtonInHeader() {
+      const topRight = document.querySelector('#top .flex.items-center.gap-1\.5.sm\:gap-2.shrink-0');
+      if (!topRight || document.getElementById('alertToggleBtn')) return;
+      const btn = document.createElement('button');
+      btn.id = 'alertToggleBtn';
+      btn.type = 'button';
+      btn.title = 'Toggle Sound & Browser Notifications';
+      btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-cyan-500/15 text-cyan-200 border-cyan-400/30 hover:bg-cyan-500/25';
+      btn.innerHTML = `<span id="alertToggleIcon">🔔</span><span id="alertToggleLabel" class="hidden md:inline">Alerts On</span>`;
+      topRight.insertBefore(btn, topRight.firstChild);
+    }
+
+    function updateAlertUi() {
+      ensureAlertButtonInHeader();
+      const icon = document.getElementById('alertToggleIcon');
+      const label = document.getElementById('alertToggleLabel');
+      const btn = document.getElementById('alertToggleBtn');
+      const active = Boolean(state.alerts.soundEnabled || state.alerts.browserNotifEnabled);
+      if (icon) icon.textContent = active ? '🔔' : '🔕';
+      if (label) {
+        if (state.alerts.soundEnabled && state.alerts.browserNotifEnabled) label.textContent = 'Alerts On';
+        else if (state.alerts.soundEnabled) label.textContent = 'Sound Only';
+        else if (state.alerts.browserNotifEnabled) label.textContent = 'Notif Only';
+        else label.textContent = 'Muted';
+      }
+      if (btn) {
+        btn.className = active
+          ? 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-cyan-500/15 text-cyan-200 border-cyan-400/30 hover:bg-cyan-500/25'
+          : 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-slate-800 text-slate-400 border-slate-700 hover:bg-slate-700';
+      }
+    }
+
+    async function requestBrowserNotificationPermission() {
+      if (!('Notification' in window)) return 'unsupported';
+      if (Notification.permission === 'granted') return 'granted';
+      if (Notification.permission === 'denied') return 'denied';
+      try {
+        return await Notification.requestPermission();
+      } catch (_) {
+        return Notification.permission;
+      }
+    }
+
+    function playAlertChime(kind = 'post') {
+      if (!state.alerts.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        if (!state.alerts.audioCtx) {
+          state.alerts.audioCtx = new AudioCtx();
+        }
+        const ctx = state.alerts.audioCtx;
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        const now = ctx.currentTime;
+        const freqs = kind === 'chat' ? [880, 1174.66] : [659.25, 880];
+        freqs.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.11);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.11);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.11 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.11);
+          osc.stop(now + idx * 0.11 + 0.24);
+        });
+      } catch (_) {}
+    }
+
+    function flashUnreadTitle(alertLabel) {
+      if (state.alerts.unreadTitleTimer) {
+        clearInterval(state.alerts.unreadTitleTimer);
+        state.alerts.unreadTitleTimer = null;
+      }
+      if (document.visibilityState === 'visible' && document.hasFocus()) {
+        document.title = state.alerts.baseTitle;
+        return;
+      }
+      let toggle = false;
+      state.alerts.unreadTitleTimer = setInterval(() => {
+        if (document.visibilityState === 'visible' && document.hasFocus()) {
+          clearInterval(state.alerts.unreadTitleTimer);
+          state.alerts.unreadTitleTimer = null;
+          document.title = state.alerts.baseTitle;
+          return;
+        }
+        toggle = !toggle;
+        document.title = toggle ? `🔔 ${alertLabel}` : state.alerts.baseTitle;
+      }, 1100);
+    }
+
+    function triggerIncomingAlert({ kind, title, body, tag }) {
+      playAlertChime(kind);
+      showToast(`${title}: ${body}`, kind === 'chat' ? 'info' : 'warn');
+      flashUnreadTitle(title);
+
+      if (state.alerts.browserNotifEnabled && 'Notification' in window && Notification.permission === 'granted') {
+        try {
+          const notif = new Notification(title, {
+            body,
+            tag: tag || `${kind}_${Date.now()}`,
+            silent: false
+          });
+          notif.onclick = () => {
+            window.focus();
+            if (kind === 'chat') {
+              if (window.innerWidth < 1280) toggleDrawer('mobileRightDrawer', true);
+              document.getElementById('chatMessageInput')?.focus();
+            }
+            notif.close();
+          };
+        } catch (_) {}
+      }
+    }
+
+    function resetAlertBaselinesForRoom() {
+      state.alerts.seenPostIds = new Set((state.posts || []).map(p => p.id).filter(Boolean));
+      state.alerts.seenMsgIds = new Set((state.directMessages || []).map(m => m.id).filter(Boolean));
+      state.alerts.initializedPosts = true;
+      state.alerts.initializedMsgs = true;
+    }
+
+    function processIncomingPostsAlerts(rows) {
+      const me = normalizeHandle(state.profile.handle);
+      if (!state.alerts.initializedPosts) {
+        state.alerts.seenPostIds = new Set((rows || []).map(p => p.id).filter(Boolean));
+        state.alerts.initializedPosts = true;
+        return;
+      }
+      const newOnes = [];
+      for (const p of (rows || [])) {
+        if (!p?.id) continue;
+        if (!state.alerts.seenPostIds.has(p.id)) {
+          state.alerts.seenPostIds.add(p.id);
+          if (normalizeHandle(p.authorHandle || '') !== me) {
+            newOnes.push(p);
+          }
+        }
+      }
+      if (newOnes.length) {
+        const latest = newOnes[0];
+        const summary = (latest.content || '').trim() || (latest.photoCaption || 'Attached a photo dispatch');
+        triggerIncomingAlert({
+          kind: 'post',
+          title: `New Post • ${latest.authorName || latest.authorHandle || 'IT Officer'}`,
+          body: `[${latest.category || 'General'}] ${summary.slice(0, 110)}`,
+          tag: `post_${latest.id}`
+        });
+      }
+    }
+
+    function processIncomingChatAlerts(rows) {
+      const me = normalizeHandle(state.profile.handle);
+      if (!state.alerts.initializedMsgs) {
+        state.alerts.seenMsgIds = new Set((rows || []).map(m => m.id).filter(Boolean));
+        state.alerts.initializedMsgs = true;
+        return;
+      }
+      const newOnes = [];
+      for (const m of (rows || [])) {
+        if (!m?.id) continue;
+        if (!state.alerts.seenMsgIds.has(m.id)) {
+          state.alerts.seenMsgIds.add(m.id);
+          const sender = normalizeHandle(m.senderHandle || '');
+          const recipient = normalizeHandle(m.recipientHandle || m.peerHandle || '');
+          const isForMe = sender !== me && (!recipient || recipient === me);
+          if (isForMe) {
+            newOnes.push(m);
+          }
+        }
+      }
+      if (newOnes.length) {
+        const latest = newOnes[newOnes.length - 1];
+        const body = (latest.text || '').trim() || (latest.photoDataUrl ? 'Sent a photo in Direct Officer Chat' : 'New direct message');
+        triggerIncomingAlert({
+          kind: 'chat',
+          title: `Chat from ${latest.senderName || latest.senderHandle || 'IT Officer'}`,
+          body: body.slice(0, 110),
+          tag: `chat_${latest.id}`
+        });
+      }
+    }
+
+    /**
+     * Strict delete guard: only verified Sir Ben session may delete data.
+     */
+    function canDeleteData() {
+      return state.isSirBenAdmin === true && isSirBenIdentity(state.profile.name, state.profile.handle);
+    }
+
+    function getDeleteStatusLabel() {
+      return canDeleteData()
+        ? 'Sir Ben (Admin — Delete Enabled)'
+        : 'Officer View (Delete Locked)';
+    }
+
+    function createInitialRoomSnapshot(roomCode) {
+      return {
+        posts: [],
+        connections: [],
+        directMessages: []
+      };
+    }
+
+    function loadLocalRoom(roomCode) {
+      const r = normalizeRoom(roomCode);
+      const key = STORAGE_KEYS.ROOM_PREFIX + r;
+      try {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          return {
+            posts: Array.isArray(parsed.posts) ? parsed.posts : [],
+            connections: Array.isArray(parsed.connections) ? parsed.connections : [],
+            directMessages: Array.isArray(parsed.directMessages) ? parsed.directMessages : []
+          };
+        }
+      } catch (_) {}
+      const seeded = createInitialRoomSnapshot(r);
+      saveLocalRoom(r, seeded);
+      return seeded;
+    }
+
+    async function restoreVaultPhotosAndRefresh() {
+      const archived = await getRoomArchiveFromVault(state.roomCode);
+      let mergedAny = false;
+      if (archived) {
+        const prevPostsLen = state.posts.length;
+        const prevMsgsLen = state.directMessages.length;
+        const prevConnsLen = state.connections.length;
+
+        state.posts = mergeHistoryLists(state.posts, archived.posts, 'id')
+          .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        state.directMessages = mergeHistoryLists(state.directMessages, archived.directMessages, 'id')
+          .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+        state.connections = mergeHistoryLists(state.connections, archived.connections, 'id')
+          .sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+
+        if (
+          state.posts.length !== prevPostsLen ||
+          state.directMessages.length !== prevMsgsLen ||
+          state.connections.length !== prevConnsLen
+        ) {
+          mergedAny = true;
+        }
+      }
+
+      const prefs = loadConversationPreferences();
+      if (prefs && normalizeRoom(prefs.roomCode || state.roomCode) === normalizeRoom(state.roomCode)) {
+        if (prefs.activePeerHandle) state.activePeerHandle = normalizeHandle(prefs.activePeerHandle);
+        if (typeof prefs.connectedOnlyChat === 'boolean') state.connectedOnlyChat = prefs.connectedOnlyChat;
+        if (Array.isArray(prefs.openCommentDrawers)) {
+          state.openCommentDrawers = new Set(prefs.openCommentDrawers);
+        }
+        ensureActivePeer();
+      }
+
+      const changed = await hydrateSnapshotPhotosFromVault(state.roomCode, state);
+      if (changed || mergedAny) {
+        saveLocalRoom(state.roomCode, state);
+        renderFeed();
+        renderColleaguesPanel();
+        renderChatContacts();
+        renderChatThread();
+        renderStats();
+        mirrorMobileDrawers();
+      }
+    }
+
+    // =========================================================================
+    // 2C. PERSISTENT CONVERSATION & THREAD CONTINUITY
+    // =========================================================================
+    function saveConversationPreferences() {
+      try {
+        localStorage.setItem(STORAGE_KEYS.CONVO_STATE, JSON.stringify({
+          roomCode: normalizeRoom(state.roomCode),
+          activeChannelId: state.activeChannelId,
+          activeCategory: state.activeCategory,
+          activePeerHandle: normalizeHandle(state.activePeerHandle || ''),
+          connectedOnlyChat: Boolean(state.connectedOnlyChat),
+          openCommentDrawers: Array.from(state.openCommentDrawers || [])
+        }));
+      } catch (_) {}
+    }
+
+    function loadConversationPreferences() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEYS.CONVO_STATE);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch (_) {
+        return null;
+      }
+    }
+
+    async function persistRoomArchiveToVault(roomCode, snapshot) {
+      const r = normalizeRoom(roomCode);
+      const db = await openPhotoVault();
+      if (!db) return;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).put({
+            key: `room_archive::${r}`,
+            posts: Array.isArray(snapshot.posts) ? snapshot.posts : [],
+            connections: Array.isArray(snapshot.connections) ? snapshot.connections : [],
+            directMessages: Array.isArray(snapshot.directMessages) ? snapshot.directMessages : [],
+            updatedAt: Date.now()
+          });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getRoomArchiveFromVault(roomCode) {
+      const r = normalizeRoom(roomCode);
+      const db = await openPhotoVault();
+      if (!db) return null;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE_NAME).get(`room_archive::${r}`);
+          req.onsuccess = () => {
+            const res = req.result;
+            if (!res) return resolve(null);
+            resolve({
+              posts: Array.isArray(res.posts) ? res.posts : [],
+              connections: Array.isArray(res.connections) ? res.connections : [],
+              directMessages: Array.isArray(res.directMessages) ? res.directMessages : []
+            });
+          };
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    function mergeHistoryLists(primaryList, secondaryList, idKey = 'id') {
+      const map = new Map();
+      (Array.isArray(secondaryList) ? secondaryList : []).forEach(item => {
+        if (item && item[idKey]) map.set(String(item[idKey]), { ...item });
+      });
+      (Array.isArray(primaryList) ? primaryList : []).forEach(item => {
+        if (!item || !item[idKey]) return;
+        const k = String(item[idKey]);
+        const existing = map.get(k);
+        if (existing) {
+          map.set(k, {
+            ...existing,
+            ...item,
+            photoDataUrl: item.photoDataUrl || existing.photoDataUrl || null
+          });
+        } else {
+          map.set(k, { ...item });
+        }
+      });
+      return Array.from(map.values());
+    }
+
+    // =========================================================================
+    // 2B. DURABLE PHOTO VAULT (INDEXEDDB + LOCALSTORAGE METADATA FALLBACK)
+    // =========================================================================
+    const PHOTO_DB_NAME = 'rwd_ito_photo_vault_v1';
+    const PHOTO_STORE_NAME = 'photos';
+    let photoDbPromise = null;
+
+    function openPhotoVault() {
+      if (photoDbPromise) return photoDbPromise;
+      photoDbPromise = new Promise(resolve => {
+        if (typeof indexedDB === 'undefined') {
+          resolve(null);
+          return;
+        }
+        try {
+          const req = indexedDB.open(PHOTO_DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            const db = req.result;
+            if (!db.objectStoreNames.contains(PHOTO_STORE_NAME)) {
+              db.createObjectStore(PHOTO_STORE_NAME, { keyPath: 'key' });
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+      return photoDbPromise;
+    }
+
+    async function putPhotoVaultItem(roomCode, itemId, dataUrl) {
+      if (!dataUrl || typeof dataUrl !== 'string') return;
+      const db = await openPhotoVault();
+      if (!db) return;
+      const key = `${normalizeRoom(roomCode)}::${itemId}`;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).put({ key, dataUrl, updatedAt: Date.now() });
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function getPhotoVaultItem(roomCode, itemId) {
+      const db = await openPhotoVault();
+      if (!db) return null;
+      const key = `${normalizeRoom(roomCode)}::${itemId}`;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readonly');
+          const req = tx.objectStore(PHOTO_STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result?.dataUrl || null);
+          req.onerror = () => resolve(null);
+        } catch (_) {
+          resolve(null);
+        }
+      });
+    }
+
+    async function deletePhotoVaultItem(roomCode, itemId) {
+      const db = await openPhotoVault();
+      if (!db) return;
+      const key = `${normalizeRoom(roomCode)}::${itemId}`;
+      return new Promise(resolve => {
+        try {
+          const tx = db.transaction(PHOTO_STORE_NAME, 'readwrite');
+          tx.objectStore(PHOTO_STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        } catch (_) {
+          resolve(false);
+        }
+      });
+    }
+
+    async function persistSnapshotPhotosToVault(roomCode, snapshot) {
+      const r = normalizeRoom(roomCode);
+      for (const p of (snapshot.posts || [])) {
+        if (p.photoDataUrl) {
+          await putPhotoVaultItem(r, `post_${p.id}`, p.photoDataUrl);
+        }
+        for (const c of (p.comments || [])) {
+          if (c.photoDataUrl) {
+            await putPhotoVaultItem(r, `cmt_${c.id}`, c.photoDataUrl);
+          }
+        }
+      }
+      for (const m of (snapshot.directMessages || [])) {
+        if (m.photoDataUrl) {
+          await putPhotoVaultItem(r, `dm_${m.id}`, m.photoDataUrl);
+        }
+      }
+    }
+
+    async function hydrateSnapshotPhotosFromVault(roomCode, snapshot) {
+      const r = normalizeRoom(roomCode);
+      let changed = false;
+      for (const p of (snapshot.posts || [])) {
+        if (!p.photoDataUrl) {
+          const restored = await getPhotoVaultItem(r, `post_${p.id}`);
+          if (restored) {
+            p.photoDataUrl = restored;
+            changed = true;
+          }
+        }
+        for (const c of (p.comments || [])) {
+          if (!c.photoDataUrl) {
+            const restoredCmt = await getPhotoVaultItem(r, `cmt_${c.id}`);
+            if (restoredCmt) {
+              c.photoDataUrl = restoredCmt;
+              changed = true;
+            }
+          }
+        }
+      }
+      for (const m of (snapshot.directMessages || [])) {
+        if (!m.photoDataUrl) {
+          const restoredMsg = await getPhotoVaultItem(r, `dm_${m.id}`);
+          if (restoredMsg) {
+            m.photoDataUrl = restoredMsg;
+            changed = true;
+          }
+        }
+      }
+      return changed;
+    }
+
+    function buildCompactLocalSnapshot(snapshot) {
+      // Keep base64 photos in localStorage when small enough; if quota is exceeded,
+      // store metadata and keep full photos safely in IndexedDB photo vault.
+      return {
+        posts: (snapshot.posts || []).map(p => ({
+          ...p,
+          comments: Array.isArray(p.comments) ? p.comments : []
+        })),
+        connections: snapshot.connections || [],
+        directMessages: snapshot.directMessages || []
+      };
+    }
+
+    function buildPhotoStrippedSnapshot(snapshot) {
+      return {
+        posts: (snapshot.posts || []).map(p => ({
+          ...p,
+          photoDataUrl: p.photoDataUrl ? null : null,
+          _hasVaultPhoto: Boolean(p.photoDataUrl),
+          comments: (Array.isArray(p.comments) ? p.comments : []).map(c => ({
+            ...c,
+            photoDataUrl: null,
+            _hasVaultPhoto: Boolean(c.photoDataUrl)
+          }))
+        })),
+        connections: snapshot.connections || [],
+        directMessages: (snapshot.directMessages || []).map(m => ({
+          ...m,
+          photoDataUrl: null,
+          _hasVaultPhoto: Boolean(m.photoDataUrl)
+        }))
+      };
+    }
+
+    function saveLocalRoom(roomCode, snapshot) {
+      const r = normalizeRoom(roomCode);
+      const key = STORAGE_KEYS.ROOM_PREFIX + r;
+      const fullPayload = buildCompactLocalSnapshot(snapshot);
+      persistSnapshotPhotosToVault(r, fullPayload).catch(() => {});
+      persistRoomArchiveToVault(r, fullPayload).catch(() => {});
+      saveConversationPreferences();
+      try {
+        localStorage.setItem(key, JSON.stringify(fullPayload));
+      } catch (err) {
+        try {
+          localStorage.setItem(key, JSON.stringify(buildPhotoStrippedSnapshot(fullPayload)));
+        } catch (err2) {
+          console.warn('localStorage save warning:', err2);
+          showToast('Local storage limit reached—photos are kept in browser vault.', 'warn');
+        }
+      }
+    }
+
+    // =========================================================================
+    // 3. REAL-TIME SYNC: FIRESTORE (v11.6.1) + BROADCASTCHANNEL + LOCAL FALLBACK
+    // =========================================================================
+    function cleanupFirestoreListeners() {
+      if (Array.isArray(state.sync.unsubs)) {
+        state.sync.unsubs.forEach(unsub => {
+          try { if (typeof unsub === 'function') unsub(); } catch (_) {}
+        });
+      }
+      state.sync.unsubs = [];
+    }
+
+    function setupBroadcastChannel() {
+      if (typeof BroadcastChannel === 'undefined') return;
+      if (state.sync.broadcastChannel) {
+        try { state.sync.broadcastChannel.close(); } catch (_) {}
+      }
+      const bc = new BroadcastChannel(`rwd_ito_live_${normalizeRoom(state.roomCode)}`);
+      bc.onmessage = event => {
+        const payload = event.data;
+        if (!payload || payload.roomCode !== normalizeRoom(state.roomCode)) return;
+        if (payload.senderTabId === TAB_ID) return;
+
+        if (payload.type === 'room_state_sync') {
+          const snap = loadLocalRoom(state.roomCode);
+          state.posts = snap.posts;
+          state.connections = snap.connections;
+          state.directMessages = snap.directMessages;
+          processIncomingPostsAlerts(state.posts);
+          processIncomingChatAlerts(state.directMessages);
+          ensureActivePeer();
+          renderFeed();
+          renderChannelNav();
+          renderColleaguesPanel();
+          renderChatContacts();
+          renderChatThread();
+          renderStats();
+          mirrorMobileDrawers();
+        } else if (payload.type === 'officer_presence' && payload.officer?.handle) {
+          state.activeOfficers[payload.officer.handle] = {
+            ...payload.officer,
+            lastSeen: Date.now()
+          };
+          renderColleaguesPanel();
+          renderChatContacts();
+        }
+      };
+      state.sync.broadcastChannel = bc;
+    }
+
+    function broadcastRoomUpdate() {
+      if (state.sync.broadcastChannel) {
+        try {
+          state.sync.broadcastChannel.postMessage({
+            type: 'room_state_sync',
+            roomCode: normalizeRoom(state.roomCode),
+            senderTabId: TAB_ID,
+            ts: Date.now()
+          });
+        } catch (_) {}
+      }
+    }
+
+    async function announceOfficerPresence() {
+      const handle = normalizeHandle(state.profile.handle);
+      const officer = {
+        name: state.profile.name,
+        role: state.profile.role,
+        handle,
+        lastSeen: Date.now()
+      };
+      state.activeOfficers[handle] = officer;
+
+      if (state.sync.broadcastChannel) {
+        try {
+          state.sync.broadcastChannel.postMessage({
+            type: 'officer_presence',
+            roomCode: normalizeRoom(state.roomCode),
+            senderTabId: TAB_ID,
+            officer
+          });
+        } catch (_) {}
+      }
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          const safeId = handle.replace(/[^a-z0-9._-]/g, '_');
+          await setDoc(doc(state.sync.db, 'ito_hub_rooms', normalizeRoom(state.roomCode), 'officers', safeId), {
+            ...officer,
+            syncedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (_) {}
+      }
+    }
+
+    async function initFirebaseSync(cfg, showFeedback = false) {
+      cleanupFirestoreListeners();
+      try {
+        if (!cfg || !cfg.apiKey || !cfg.projectId) {
+          throw new Error('Firebase config must include apiKey and projectId.');
+        }
+        for (const existingApp of getApps()) {
+          if (existingApp.name === 'rwd-ito-hub') {
+            await deleteApp(existingApp);
+          }
+        }
+        const app = initializeApp(cfg, 'rwd-ito-hub');
+        const db = getFirestore(app);
+        state.sync.db = db;
+        state.sync.mode = 'firebase';
+        updateSyncPill();
+        attachRoomListeners(state.roomCode);
+        announceOfficerPresence();
+
+        if (showFeedback) {
+          const msg = document.getElementById('firebaseStatusMsg');
+          if (msg) {
+            msg.textContent = `Real-Time Sync connected to Firestore project "${cfg.projectId}" (Room: ${state.roomCode}).`;
+            msg.className = 'text-xs text-emerald-600 font-semibold';
+          }
+          showToast(`Real-Time Sync active (${cfg.projectId})`, 'success');
+        }
+      } catch (err) {
+        console.error('Firebase connection error:', err);
+        switchToLocalDemoMode(false);
+        if (showFeedback) {
+          const msg = document.getElementById('firebaseStatusMsg');
+          if (msg) {
+            msg.textContent = `Firebase error: ${err.message}. Falling back to Local Demo Mode.`;
+            msg.className = 'text-xs text-rose-600 font-semibold';
+          }
+          showToast('Could not connect Firebase; using Local Demo Mode.', 'error');
+        }
+      }
+    }
+
+    function switchToLocalDemoMode(notify = true) {
+      cleanupFirestoreListeners();
+      state.sync.db = null;
+      state.sync.mode = 'local';
+      updateSyncPill();
+
+      const snap = loadLocalRoom(state.roomCode);
+      state.posts = snap.posts;
+      state.connections = snap.connections;
+      state.directMessages = snap.directMessages;
+      ensureActivePeer();
+      renderAll();
+
+      if (notify) {
+        showToast('Switched to Local Demo Mode (live across same-browser tabs).', 'info');
+      }
+    }
+
+    function attachRoomListeners(roomCode) {
+      cleanupFirestoreListeners();
+      const db = state.sync.db;
+      if (!db) return;
+      const roomKey = normalizeRoom(roomCode);
+
+      setDoc(doc(db, 'ito_hub_rooms', roomKey), {
+        roomCode: roomKey,
+        lastActive: serverTimestamp()
+      }, { merge: true }).catch(() => {});
+
+      const unsubPosts = onSnapshot(
+        query(collection(db, 'ito_hub_rooms', roomKey, 'posts'), orderBy('createdAt', 'desc')),
+        snap => {
+          const prevById = new Map((state.posts || []).map(p => [p.id, p]));
+          const rows = [];
+          snap.forEach(d => {
+            const raw = { id: d.id, ...d.data() };
+            const prev = prevById.get(raw.id);
+            if (!raw.photoDataUrl && prev?.photoDataUrl) {
+              raw.photoDataUrl = prev.photoDataUrl;
+            }
+            if (Array.isArray(raw.comments) && prev?.comments?.length) {
+              const prevCmtMap = new Map(prev.comments.map(c => [c.id, c]));
+              raw.comments = raw.comments.map(c => (!c.photoDataUrl && prevCmtMap.get(c.id)?.photoDataUrl)
+                ? { ...c, photoDataUrl: prevCmtMap.get(c.id).photoDataUrl }
+                : c);
+            }
+            rows.push(raw);
+          });
+          state.posts = rows;
+          processIncomingPostsAlerts(rows);
+          saveLocalRoom(roomKey, state);
+          renderFeed();
+          renderChannelNav();
+          renderStats();
+          mirrorMobileDrawers();
+        },
+        err => console.warn('Firestore posts listener error:', err)
+      );
+
+      const unsubConns = onSnapshot(
+        query(collection(db, 'ito_hub_rooms', roomKey, 'connections'), orderBy('updatedAt', 'desc')),
+        snap => {
+          const rows = [];
+          snap.forEach(d => rows.push({ id: d.id, ...d.data() }));
+          state.connections = rows;
+          saveLocalRoom(roomKey, state);
+          ensureActivePeer();
+          renderColleaguesPanel();
+          renderChatContacts();
+          renderStats();
+          mirrorMobileDrawers();
+        },
+        err => console.warn('Firestore connections listener error:', err)
+      );
+
+      const unsubMsgs = onSnapshot(
+        query(collection(db, 'ito_hub_rooms', roomKey, 'directMessages'), orderBy('createdAt', 'asc')),
+        snap => {
+          const prevMsgMap = new Map((state.directMessages || []).map(m => [m.id, m]));
+          const rows = [];
+          snap.forEach(d => {
+            const raw = { id: d.id, ...d.data() };
+            const prev = prevMsgMap.get(raw.id);
+            if (!raw.photoDataUrl && prev?.photoDataUrl) {
+              raw.photoDataUrl = prev.photoDataUrl;
+            }
+            rows.push(raw);
+          });
+          state.directMessages = rows;
+          processIncomingChatAlerts(rows);
+          saveLocalRoom(roomKey, state);
+          renderChatContacts();
+          renderChatThread();
+          mirrorMobileDrawers();
+        },
+        err => console.warn('Firestore directMessages listener error:', err)
+      );
+
+      const unsubOfficers = onSnapshot(
+        collection(db, 'ito_hub_rooms', roomKey, 'officers'),
+        snap => {
+          const nextMap = {};
+          snap.forEach(d => {
+            const data = d.data();
+            if (data?.handle) {
+              nextMap[normalizeHandle(data.handle)] = {
+                name: data.name || data.handle,
+                role: data.role || 'IT Officer',
+                handle: normalizeHandle(data.handle),
+                lastSeen: data.lastSeen || Date.now()
+              };
+            }
+          });
+          state.activeOfficers = { ...state.activeOfficers, ...nextMap };
+          renderColleaguesPanel();
+          renderChatContacts();
+        },
+        err => console.warn('Firestore officers listener error:', err)
+      );
+
+      state.sync.unsubs.push(unsubPosts, unsubConns, unsubMsgs, unsubOfficers);
+    }
+
+    // =========================================================================
+    // 4. MUTATIONS & STRICT DELETE HANDLERS (SIR BEN ONLY)
+    // =========================================================================
+    async function createPost(post) {
+      if (!state.posts.some(p => p.id === post.id)) {
+        state.posts.unshift(post);
+      }
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      renderFeed();
+      renderChannelNav();
+      renderStats();
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await setDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'posts', post.id), {
+            ...post,
+            syncedAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error('Firestore createPost error:', err);
+        }
+      }
+    }
+
+    async function updatePost(postId, patch) {
+      state.posts = state.posts.map(p => (p.id === postId ? { ...p, ...patch } : p));
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      renderFeed();
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await updateDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'posts', postId), {
+            ...patch,
+            syncedAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error('Firestore updatePost error:', err);
+        }
+      }
+    }
+
+    async function deletePost(postId) {
+      if (!canDeleteData()) {
+        showToast('Delete locked: only Sir Ben (Admin) can delete posts.', 'error');
+        return;
+      }
+      state.posts = state.posts.filter(p => p.id !== postId);
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      renderFeed();
+      renderChannelNav();
+      renderStats();
+      showToast('Post deleted by Sir Ben (Admin).', 'info');
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await deleteDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'posts', postId));
+        } catch (err) {
+          console.error('Firestore deletePost error:', err);
+        }
+      }
+    }
+
+    async function deleteComment(postId, commentId) {
+      if (!canDeleteData()) {
+        showToast('Delete locked: only Sir Ben (Admin) can delete comments.', 'error');
+        return;
+      }
+      const target = state.posts.find(p => p.id === postId);
+      if (!target) return;
+      const nextComments = (Array.isArray(target.comments) ? target.comments : []).filter(c => c.id !== commentId);
+      await updatePost(postId, { comments: nextComments });
+      showToast('Comment deleted by Sir Ben (Admin).', 'info');
+    }
+
+    async function deleteDirectMessage(msgId) {
+      if (!canDeleteData()) {
+        showToast('Delete locked: only Sir Ben (Admin) can delete direct messages.', 'error');
+        return;
+      }
+      state.directMessages = state.directMessages.filter(m => m.id !== msgId);
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      renderChatThread();
+      showToast('Direct message deleted by Sir Ben (Admin).', 'info');
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await deleteDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'directMessages', msgId));
+        } catch (err) {
+          console.error('Firestore deleteDirectMessage error:', err);
+        }
+      }
+    }
+
+    async function saveConnection(item) {
+      const normalizedPeer = normalizeHandle(item.peerHandle);
+      const idx = state.connections.findIndex(c => normalizeHandle(c.peerHandle) === normalizedPeer || c.id === item.id);
+      const record = {
+        ...item,
+        peerHandle: normalizedPeer,
+        requesterHandle: item.requesterHandle || state.profile.handle,
+        requesterName: item.requesterName || state.profile.name,
+        updatedAt: Date.now()
+      };
+      if (idx >= 0) {
+        state.connections[idx] = { ...state.connections[idx], ...record };
+      } else {
+        state.connections.unshift(record);
+      }
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      ensureActivePeer();
+      renderColleaguesPanel();
+      renderChatContacts();
+      renderStats();
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          const targetId = idx >= 0 ? state.connections[idx].id : record.id;
+          const payload = idx >= 0 ? state.connections[idx] : record;
+          await setDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'connections', targetId), {
+            ...payload,
+            syncedAt: serverTimestamp()
+          }, { merge: true });
+        } catch (err) {
+          console.error('Firestore saveConnection error:', err);
+        }
+      }
+    }
+
+    async function deleteConnection(connId) {
+      if (!canDeleteData()) {
+        showToast('Delete locked: only Sir Ben (Admin) can delete or decline connection requests.', 'error');
+        return;
+      }
+      state.connections = state.connections.filter(c => c.id !== connId);
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      ensureActivePeer();
+      renderColleaguesPanel();
+      renderChatContacts();
+      renderStats();
+      showToast('Connection record deleted by Sir Ben (Admin).', 'info');
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await deleteDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'connections', connId));
+        } catch (err) {
+          console.error('Firestore deleteConnection error:', err);
+        }
+      }
+    }
+
+    async function resetRoomData() {
+      if (!canDeleteData()) {
+        showToast('Delete locked: only Sir Ben (Admin) can reset room data.', 'error');
+        return;
+      }
+      const r = normalizeRoom(state.roomCode);
+      const fresh = createInitialRoomSnapshot(r);
+      state.posts = fresh.posts;
+      state.connections = fresh.connections;
+      state.directMessages = fresh.directMessages;
+      saveLocalRoom(r, fresh);
+      broadcastRoomUpdate();
+      ensureActivePeer();
+      renderAll();
+      showToast(`Room ${r} reset to clean baseline by Sir Ben (Admin).`, 'success');
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          for (const p of fresh.posts) {
+            await setDoc(doc(state.sync.db, 'ito_hub_rooms', r, 'posts', p.id), { ...p, syncedAt: serverTimestamp() });
+          }
+          for (const c of fresh.connections) {
+            await setDoc(doc(state.sync.db, 'ito_hub_rooms', r, 'connections', c.id), { ...c, syncedAt: serverTimestamp() });
+          }
+          for (const m of fresh.directMessages) {
+            await setDoc(doc(state.sync.db, 'ito_hub_rooms', r, 'directMessages', m.id), { ...m, syncedAt: serverTimestamp() });
+          }
+        } catch (err) {
+          console.error('Firestore resetRoomData error:', err);
+        }
+      }
+    }
+
+    async function appendDirectMessage(msg) {
+      if (!state.directMessages.some(m => m.id === msg.id)) {
+        state.directMessages.push(msg);
+      }
+      saveLocalRoom(state.roomCode, state);
+      broadcastRoomUpdate();
+      renderChatContacts();
+      renderChatThread();
+
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        try {
+          await setDoc(doc(state.sync.db, 'ito_hub_rooms', state.roomCode, 'directMessages', msg.id), {
+            ...msg,
+            syncedAt: serverTimestamp()
+          });
+        } catch (err) {
+          console.error('Firestore appendDirectMessage error:', err);
+        }
+      }
+    }
+
+    // =========================================================================
+    // 5. CLIENT-SIDE IMAGE COMPRESSION
+    // =========================================================================
+    function compressImageFile(file, maxDimension = 1024, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Please select a valid image file.'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let { width, height } = img;
+            if (width > maxDimension || height > maxDimension) {
+              if (width >= height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+            try {
+              resolve(canvas.toDataURL('image/jpeg', quality));
+            } catch (_) {
+              resolve(reader.result);
+            }
+          };
+          img.onerror = () => reject(new Error('Could not decode image file.'));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error('Could not read image file.'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    // =========================================================================
+    // 6. RENDERING FUNCTIONS
+    // =========================================================================
+    function renderAll() {
+      syncRoomToUrl(state.roomCode, false);
+      renderIdentityAndAdmin();
+      renderRoomBadges();
+      updateSyncPill();
+      renderChannelNav();
+      renderCategoryPills();
+      renderFeed();
+      renderColleaguesPanel();
+      renderChatContacts();
+      renderChatThread();
+      renderStats();
+      mirrorMobileDrawers();
+    }
+
+    function syncRoomToUrl(roomCode, replace = true) {
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('room', normalizeRoom(roomCode));
+        if (replace) window.history.replaceState({}, '', u.toString());
+      } catch (_) {}
+    }
+
+    function buildShareUrl(roomCode) {
+      const r = normalizeRoom(roomCode);
+      try {
+        const u = new URL(window.location.href);
+        u.searchParams.set('room', r);
+        u.hash = `room=${r}`;
+        return u.toString();
+      } catch (_) {
+        return `?room=${r}#room=${r}`;
+      }
+    }
+
+    function renderIdentityAndAdmin() {
+      const initials = getInitials(state.profile.name);
+      ['headerAvatar', 'sidebarAvatar', 'composerAvatar'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = initials;
+      });
+
+      const setText = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = val;
+      };
+
+      const adminActive = canDeleteData();
+      const statusLabel = getDeleteStatusLabel();
+
+      setText('headerUserName', state.profile.name);
+      setText('headerUserRole', state.profile.role);
+      setText('headerAdminPillText', statusLabel);
+      setText('sidebarUserName', state.profile.name);
+      setText('sidebarUserRole', state.profile.role);
+      setText('sidebarUserHandle', state.profile.handle);
+      setText('sidebarPermissionText', statusLabel);
+      setText('composerAuthorName', state.profile.name);
+      setText('composerAuthorRole', adminActive ? `${state.profile.role} • ADMIN` : state.profile.role);
+      setText('modalAdminStatusBanner', statusLabel);
+
+      const hdrDot = document.getElementById('headerAdminDot');
+      const hdrPill = document.getElementById('headerAdminPillBtn');
+      if (hdrDot && hdrPill) {
+        if (adminActive) {
+          hdrDot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+          hdrPill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition bg-emerald-500/20 text-emerald-200 border-emerald-400/40 hover:bg-emerald-500/30';
+        } else {
+          hdrDot.className = 'w-2 h-2 rounded-full bg-slate-400';
+          hdrPill.className = 'hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-mono font-semibold border transition bg-slate-800 text-slate-300 border-slate-700 hover:bg-slate-700';
+        }
+      }
+
+      const sidePermBanner = document.getElementById('sidebarPermissionBanner');
+      if (sidePermBanner) {
+        sidePermBanner.className = adminActive
+          ? 'px-2.5 py-2 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-mono font-semibold text-emerald-800 flex items-center justify-between gap-2'
+          : 'px-2.5 py-2 rounded-xl bg-slate-100 border border-slate-200 text-[11px] font-mono font-semibold text-slate-700 flex items-center justify-between gap-2';
+      }
+
+      const modalBanner = document.getElementById('modalAdminStatusBanner');
+      if (modalBanner) {
+        modalBanner.className = adminActive
+          ? 'p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono font-bold text-emerald-800'
+          : 'p-3 rounded-xl bg-slate-100 border border-slate-200 text-xs font-mono font-bold text-slate-700';
+      }
+
+      const resetBtn = document.getElementById('resetRoomDataBtn');
+      if (resetBtn) resetBtn.disabled = !adminActive;
+    }
+
+    function renderRoomBadges() {
+      const r = normalizeRoom(state.roomCode);
+      const chObj = CHANNELS.find(c => c.id === state.activeChannelId) || CHANNELS[0];
+      ['headerRoomCode', 'sidebarRoomCode', 'snapshotRoomCode', 'mobileRoomBtn', 'rightRoomLabel', 'resetRoomCodeBadge'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = r;
+      });
+      const chLbl = document.getElementById('rightChannelLabel');
+      if (chLbl) chLbl.textContent = chObj.label;
+    }
+
+    function updateSyncPill() {
+      const dot = document.getElementById('syncStatusDot');
+      const txt = document.getElementById('syncStatusText');
+      const btn = document.getElementById('syncStatusPillBtn');
+      const rightTag = document.getElementById('rightSyncTag');
+
+      if (state.sync.mode === 'firebase') {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse';
+        if (txt) txt.textContent = 'Real-Time Sync';
+        if (btn) btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-emerald-500/20 text-emerald-200 border-emerald-400/40 hover:bg-emerald-500/30';
+        if (rightTag) {
+          rightTag.textContent = 'LIVE FIRESTORE';
+          rightTag.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 shrink-0';
+        }
+      } else {
+        if (dot) dot.className = 'w-2 h-2 rounded-full bg-cyan-400';
+        if (txt) txt.textContent = 'Live Tab Sync';
+        if (btn) btn.className = 'flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition bg-cyan-500/15 text-cyan-200 border-cyan-400/30 hover:bg-cyan-500/25';
+        if (rightTag) {
+          rightTag.textContent = 'LIVE LOCAL';
+          rightTag.className = 'text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-800 shrink-0';
+        }
+      }
+    }
+
+    function renderChannelNav() {
+      const nav = document.getElementById('channelNavList');
+      const badge = document.getElementById('sidebarTotalPostsBadge');
+      if (badge) badge.textContent = String(state.posts.length);
+      if (!nav) return;
+
+      nav.innerHTML = CHANNELS.map(ch => {
+        const active = state.activeChannelId === ch.id;
+        const count = ch.id === 'all-ops'
+          ? state.posts.length
+          : state.posts.filter(p => p.channelId === ch.id || p.category === ch.category).length;
+
+        return `
+          <button type="button" data-channel-id="${escapeHtml(ch.id)}"
+            class="channel-nav-btn w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-mono font-semibold transition ${
+              active ? 'bg-indigo-600 text-white shadow-2xs' : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+            }">
+            <span class="truncate">${escapeHtml(ch.label)}</span>
+            <span class="text-[11px] px-2 py-0.5 rounded-full ${
+              active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-500'
+            }">${count}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderCategoryPills() {
+      const strip = document.getElementById('categoryFilterPills');
+      const resetBtn = document.getElementById('resetFiltersBtn');
+      if (strip) {
+        strip.innerHTML = FILTER_CATEGORIES.map(cat => {
+          const active = state.activeCategory === cat;
+          return `
+            <button type="button" data-category="${escapeHtml(cat)}"
+              class="category-pill-btn px-3 py-1.5 rounded-full text-xs font-semibold transition ${
+                active ? 'bg-slate-900 text-white shadow-2xs' : 'bg-white text-slate-600 hover:bg-slate-200/70 border border-slate-200'
+              }">
+              ${escapeHtml(cat)}
+            </button>
+          `;
+        }).join('');
+      }
+      if (resetBtn) {
+        const hasFilter = state.activeChannelId !== 'all-ops' || state.activeCategory !== 'All' || state.searchQuery.trim() !== '';
+        resetBtn.classList.toggle('hidden', !hasFilter);
+      }
+    }
+
+    function renderStats() {
+      const connectedCount = state.connections.filter(c => c.status === 'connected').length;
+      const incomingCount = state.connections.filter(c => c.status === 'incoming').length;
+
+      const setNum = (id, val) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = String(val);
+      };
+
+      setNum('statPostsCount', state.posts.length);
+      setNum('statFriendsCount', connectedCount);
+      setNum('statRequestsCount', incomingCount);
+
+      const reqPill = document.getElementById('incomingReqPill');
+      if (reqPill) {
+        reqPill.textContent = String(incomingCount);
+        reqPill.classList.toggle('hidden', incomingCount === 0);
+      }
+    }
+
+    function getFilteredPosts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      const chObj = CHANNELS.find(c => c.id === state.activeChannelId) || CHANNELS[0];
+
+      return [...state.posts]
+        .sort((a, b) => {
+          if (Boolean(b.pinned) !== Boolean(a.pinned)) return b.pinned ? 1 : -1;
+          return (b.createdAt || 0) - (a.createdAt || 0);
+        })
+        .filter(p => {
+          const chMatch = chObj.id === 'all-ops' || p.channelId === chObj.id || p.category === chObj.category;
+          if (!chMatch) return false;
+
+          const catMatch = state.activeCategory === 'All' || p.category === state.activeCategory;
+          if (!catMatch) return false;
+
+          if (!q) return true;
+          const haystack = [
+            p.content,
+            p.authorName,
+            p.authorRole,
+            p.authorHandle,
+            p.category,
+            p.priority,
+            p.photoCaption || '',
+            chObj.label
+          ].join(' ').toLowerCase();
+          return haystack.includes(q);
+        });
+    }
+
+    function priorityBadgeClass(priority) {
+      if (priority === 'P1 Critical') return 'bg-rose-100 text-rose-800 border-rose-200';
+      if (priority === 'P2 High') return 'bg-amber-100 text-amber-800 border-amber-200';
+      return 'bg-sky-50 text-sky-700 border-sky-200';
+    }
+
+    function renderFeed() {
+      const list = document.getElementById('feedStreamList');
+      if (!list) return;
+
+      const items = getFilteredPosts();
+      if (!items.length) {
+        list.innerHTML = `
+          <div class="bg-white rounded-2xl border border-slate-200 p-8 text-center space-y-2">
+            <div class="text-2xl">📡</div>
+            <h3 class="font-bold text-slate-800 text-sm">No IT dispatches match this view</h3>
+            <p class="text-xs text-slate-500">Try another channel or category filter, clear search, or publish a new update above.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const allowDelete = canDeleteData();
+
+      list.innerHTML = items.map(post => {
+        const reactions = post.reactions || { ack: [], like: [], alert: [], thanks: [] };
+        const comments = Array.isArray(post.comments) ? post.comments : [];
+        const drawerOpen = state.openCommentDrawers.has(post.id);
+        const draftCmtPhoto = state.commentPhotos[post.id] || null;
+        const chInfo = CHANNELS.find(c => c.id === post.channelId) || CHANNELS[0];
+
+        const rxButtons = REACTIONS.map(r => {
+          const users = Array.isArray(reactions[r.key]) ? reactions[r.key] : [];
+          const active = users.includes(state.profile.handle);
+          return `
+            <button type="button" data-post-id="${escapeHtml(post.id)}" data-rx="${escapeHtml(r.key)}"
+              class="rx-toggle-btn inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                active ? 'bg-indigo-50 text-indigo-700 border-indigo-200' : 'bg-slate-50 hover:bg-slate-100 text-slate-600 border-transparent'
+              }">
+              <span>${r.emoji}</span>
+              <span>${escapeHtml(r.label)}</span>
+              ${users.length ? `<span class="font-mono text-[11px] font-bold">${users.length}</span>` : ''}
+            </button>
+          `;
+        }).join('');
+
+        const commentsHtml = comments.map(c => `
+          <div class="flex items-start gap-2.5 bg-slate-50 rounded-xl p-2.5 border border-slate-100">
+            <div class="w-7 h-7 rounded-lg bg-slate-800 text-white font-mono text-[11px] font-bold flex items-center justify-center shrink-0">
+              ${escapeHtml(getInitials(c.authorName))}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <div class="text-xs font-bold text-slate-800 truncate">
+                  ${escapeHtml(c.authorName)}
+                  <span class="text-[10px] font-semibold text-indigo-600 ml-1">${escapeHtml(c.authorRole || 'IT Officer')}</span>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="text-[10px] font-mono text-slate-400">${formatRelativeTime(c.createdAt)}</span>
+                  ${allowDelete ? `
+                    <button type="button" data-post-id="${escapeHtml(post.id)}" data-comment-id="${escapeHtml(c.id)}"
+                      class="delete-comment-btn text-[10px] font-semibold text-rose-600 hover:underline">Delete</button>
+                  ` : ''}
+                </div>
+              </div>
+              ${c.text ? `<p class="text-xs text-slate-700 mt-0.5 whitespace-pre-wrap break-words">${escapeHtml(c.text)}</p>` : ''}
+              ${c.photoDataUrl ? `
+                <img src="${c.photoDataUrl}" alt="Comment photo attachment"
+                  data-lb-src="${c.photoDataUrl}"
+                  data-lb-caption="Comment by ${escapeHtml(c.authorName)} (${escapeHtml(c.authorHandle)})"
+                  class="lb-open mt-2 max-h-44 rounded-lg object-cover border border-slate-200 cursor-zoom-in hover:opacity-95 transition" />
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 shadow-sm p-4 sm:p-5 space-y-3.5 anim-card">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-slate-800 to-indigo-700 text-white font-mono font-bold text-xs flex items-center justify-center shrink-0">
+                  ${escapeHtml(getInitials(post.authorName))}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="font-bold text-sm text-slate-900 truncate">${escapeHtml(post.authorName)}</h3>
+                    <span class="text-[11px] font-semibold px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700">${escapeHtml(post.authorRole || 'IT Officer')}</span>
+                    <span class="text-[11px] font-mono text-slate-400 truncate">${escapeHtml(post.authorHandle)}</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5 text-[11px] text-slate-500 mt-0.5">
+                    <span class="font-mono text-slate-400">${formatRelativeTime(post.createdAt)}</span>
+                    <span>•</span>
+                    <span class="font-mono text-indigo-700 font-semibold">${escapeHtml(chInfo.label)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 font-semibold">${escapeHtml(post.category || 'General')}</span>
+                    <span class="px-2 py-0.5 rounded-md border font-mono font-bold text-[10px] ${priorityBadgeClass(post.priority || 'P3 Normal')}">${escapeHtml(post.priority || 'P3 Normal')}</span>
+                    ${post.pinned ? `<span class="px-2 py-0.5 rounded-md bg-amber-100 text-amber-800 font-bold">📌 Pinned</span>` : ''}
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-post-id="${escapeHtml(post.id)}" title="${post.pinned ? 'Unpin post' : 'Pin post'}"
+                  class="pin-toggle-btn p-1.5 rounded-lg hover:bg-slate-100 text-slate-400 hover:text-amber-600 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/>
+                  </svg>
+                </button>
+                ${allowDelete ? `
+                  <button type="button" data-post-id="${escapeHtml(post.id)}" title="Delete post (Sir Ben Admin)"
+                    class="delete-post-btn p-1.5 rounded-lg hover:bg-rose-50 text-slate-400 hover:text-rose-600 transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                    </svg>
+                  </button>
+                ` : ''}
+              </div>
+            </div>
+
+            ${post.content ? `<p class="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap break-words">${escapeHtml(post.content)}</p>` : ''}
+
+            ${post.photoDataUrl ? `
+              <figure class="rounded-xl overflow-hidden border border-slate-200 bg-slate-50">
+                <img src="${post.photoDataUrl}" alt="${escapeHtml(post.photoCaption || 'Attached IT photo')}"
+                  data-lb-src="${post.photoDataUrl}"
+                  data-lb-caption="${escapeHtml(post.photoCaption || `${post.authorName} (${post.authorHandle}) • ${post.category}`)}"
+                  class="lb-open w-full max-h-[420px] object-cover cursor-zoom-in hover:opacity-95 transition" />
+                ${post.photoCaption ? `<figcaption class="px-3 py-2 text-xs text-slate-600 bg-slate-50 border-t border-slate-100 font-medium">${escapeHtml(post.photoCaption)}</figcaption>` : ''}
+              </figure>
+            ` : ''}
+
+            <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex flex-wrap items-center gap-1.5">${rxButtons}</div>
+              <button type="button" data-post-id="${escapeHtml(post.id)}"
+                class="comment-drawer-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition">
+                <span>Comments (${comments.length})</span>
+              </button>
+            </div>
+
+            <div class="${drawerOpen ? '' : 'hidden'} pt-3 border-t border-slate-100 space-y-3">
+              <div class="space-y-2 max-h-60 overflow-y-auto pr-0.5">
+                ${commentsHtml || `<p class="text-xs text-slate-400 italic">No comments yet. Reply below or attach a photo.</p>`}
+              </div>
+
+              ${draftCmtPhoto ? `
+                <div class="flex items-center justify-between gap-2 bg-indigo-50/75 border border-indigo-200 rounded-xl p-2">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <img src="${draftCmtPhoto}" alt="Comment preview" class="w-10 h-10 rounded-lg object-cover shrink-0" />
+                    <span class="text-xs font-medium text-indigo-900 truncate">Photo attached to comment</span>
+                  </div>
+                  <button type="button" data-post-id="${escapeHtml(post.id)}" class="remove-cmt-photo-btn text-xs font-semibold text-rose-600 hover:underline shrink-0">
+                    Remove
+                  </button>
+                </div>
+              ` : ''}
+
+              <form data-post-id="${escapeHtml(post.id)}" class="comment-form flex items-center gap-1.5">
+                <label title="Attach photo to comment" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 hover:text-indigo-600 cursor-pointer transition shrink-0">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                  </svg>
+                  <input type="file" accept="image/*" data-post-id="${escapeHtml(post.id)}" class="cmt-file-input hidden" />
+                </label>
+                <input type="text" placeholder="Write a comment..."
+                  class="cmt-text-input flex-1 min-w-0 px-3 py-2 rounded-xl bg-slate-100 focus:bg-white border border-transparent focus:border-indigo-500 text-xs text-slate-800 focus:outline-none transition" />
+                <button type="submit"
+                  class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition shrink-0">
+                  Comment
+                </button>
+              </form>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 7. COLLEAGUES & CONNECTION REQUESTS PANEL
+    // =========================================================================
+    function renderColleaguesPanel() {
+      const box = document.getElementById('colleaguesPanelList');
+      if (!box) return;
+
+      document.querySelectorAll('.colleague-tab-btn').forEach(btn => {
+        const active = btn.dataset.colTab === state.colleagueTab;
+        btn.className = active
+          ? 'colleague-tab-btn py-1.5 rounded-lg bg-white text-slate-900 shadow-2xs text-xs font-semibold transition'
+          : 'colleague-tab-btn py-1.5 rounded-lg text-slate-600 hover:text-slate-900 text-xs font-semibold transition';
+      });
+
+      const allowDelete = canDeleteData();
+      const incoming = state.connections.filter(c => c.status === 'incoming');
+      const outgoing = state.connections.filter(c => c.status === 'outgoing');
+      const connected = state.connections.filter(c => c.status === 'connected');
+
+      if (state.colleagueTab === 'requests') {
+        if (!incoming.length && !outgoing.length) {
+          box.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">No pending requests. Click <strong>+ Request</strong> to send one.</div>`;
+          return;
+        }
+
+        const incHtml = incoming.map(r => `
+          <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200/80 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-xs font-bold text-slate-900 truncate">${escapeHtml(r.peerName)}</div>
+                <div class="text-[11px] text-indigo-600 truncate">${escapeHtml(r.peerRole || 'IT Officer')} • <span class="font-mono">${escapeHtml(r.peerHandle)}</span></div>
+              </div>
+              <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-200/80 text-amber-900 shrink-0">Incoming</span>
+            </div>
+            ${r.note ? `<p class="text-[11px] text-slate-600 truncate">${escapeHtml(r.note)}</p>` : ''}
+            <div class="flex gap-1.5">
+              <button type="button" data-conn-id="${escapeHtml(r.id)}" class="accept-conn-btn flex-1 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold">Accept</button>
+              ${allowDelete ? `
+                <button type="button" data-conn-id="${escapeHtml(r.id)}" class="delete-conn-btn flex-1 py-1 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 border border-slate-200 text-[11px] font-semibold">Decline</button>
+              ` : ''}
+            </div>
+          </div>
+        `).join('');
+
+        const outHtml = outgoing.map(r => `
+          <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-200/80 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(r.peerName)}</div>
+              <div class="text-[11px] font-mono text-slate-500 truncate">${escapeHtml(r.peerHandle)} • Sent</div>
+            </div>
+            ${allowDelete ? `
+              <button type="button" data-conn-id="${escapeHtml(r.id)}" class="delete-conn-btn text-[11px] font-semibold text-rose-600 hover:underline shrink-0">Delete</button>
+            ` : `
+              <span class="text-[10px] font-mono text-slate-400 shrink-0">Pending</span>
+            `}
+          </div>
+        `).join('');
+
+        box.innerHTML = incHtml + outHtml;
+        return;
+      }
+
+      if (state.colleagueTab === 'connected') {
+        if (!connected.length) {
+          box.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">No connected officers yet.</div>`;
+          return;
+        }
+        box.innerHTML = connected.map(c => {
+          const selected = state.activePeerHandle === c.peerHandle;
+          return `
+            <div class="p-2 rounded-xl border flex items-center justify-between gap-2 transition ${
+              selected ? 'bg-indigo-50/80 border-indigo-200' : 'bg-slate-50/70 border-slate-100 hover:bg-slate-100/70'
+            }">
+              <button type="button" data-peer="${escapeHtml(c.peerHandle)}" class="select-peer-btn flex items-center gap-2 min-w-0 text-left flex-1">
+                <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">
+                  ${escapeHtml(getInitials(c.peerName))}
+                </div>
+                <div class="min-w-0">
+                  <div class="text-xs font-bold text-slate-800 truncate">${escapeHtml(c.peerName)}</div>
+                  <div class="text-[10px] text-indigo-600 truncate">${escapeHtml(c.peerRole || 'IT Officer')} • <span class="font-mono">${escapeHtml(c.peerHandle)}</span></div>
+                </div>
+              </button>
+              ${allowDelete ? `
+                <button type="button" data-conn-id="${escapeHtml(c.id)}" title="Delete connection (Sir Ben Admin)" class="delete-conn-btn text-xs text-slate-400 hover:text-rose-600 px-1.5 py-1">✕</button>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+        return;
+      }
+
+      // 'officers' tab: discover live active officers + post authors + sample officer
+      const knownHandles = new Set([state.profile.handle, ...state.connections.map(c => c.peerHandle)]);
+      const officerMap = new Map();
+
+      Object.values(state.activeOfficers || {}).forEach(off => {
+        if (off?.handle && !knownHandles.has(normalizeHandle(off.handle))) {
+          const h = normalizeHandle(off.handle);
+          const isOnline = (Date.now() - (off.lastSeen || 0)) < 45000;
+          officerMap.set(h, {
+            peerName: off.name || h,
+            peerRole: `${off.role || 'IT Officer'}${isOnline ? ' • LIVE' : ''}`,
+            peerHandle: h,
+            online: isOnline
+          });
+        }
+      });
+
+      state.posts.forEach(p => {
+        if (p.authorHandle) {
+          const h = normalizeHandle(p.authorHandle);
+          if (!knownHandles.has(h) && !officerMap.has(h)) {
+            officerMap.set(h, {
+              peerName: p.authorName,
+              peerRole: p.authorRole || 'IT Officer',
+              peerHandle: h,
+              online: false
+            });
+          }
+        }
+      });
+      const list = Array.from(officerMap.values()).filter(o => !knownHandles.has(o.peerHandle));
+
+      if (!list.length) {
+        box.innerHTML = `<div class="text-center py-4 text-xs text-slate-400">All listed officers are already connected or requested.</div>`;
+        return;
+      }
+
+      box.innerHTML = list.map(o => `
+        <div class="p-2 rounded-xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-800 truncate flex items-center gap-1.5">
+              ${o.online ? `<span class="w-2 h-2 rounded-full bg-emerald-500 inline-block shrink-0"></span>` : ''}
+              <span class="truncate">${escapeHtml(o.peerName)}</span>
+            </div>
+            <div class="text-[10px] text-slate-500 truncate">${escapeHtml(o.peerRole)} • <span class="font-mono">${escapeHtml(o.peerHandle)}</span></div>
+          </div>
+          <button type="button" data-name="${escapeHtml(o.peerName)}" data-role="${escapeHtml(o.peerRole)}" data-handle="${escapeHtml(o.peerHandle)}"
+            class="quick-request-btn px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold shrink-0 transition">
+            Connect
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. LIVE DIRECT OFFICER CHAT (REAL-TIME ROOM THREADING)
+    // =========================================================================
+    function getChatContacts() {
+      const myHandle = normalizeHandle(state.profile.handle);
+      const connectedHandles = new Set(state.connections.filter(c => c.status === 'connected').map(c => normalizeHandle(c.peerHandle)));
+      const map = new Map();
+
+      state.connections.forEach(c => {
+        const h = normalizeHandle(c.peerHandle);
+        if (c.status === 'connected' && h !== myHandle) {
+          map.set(h, { peerName: c.peerName, peerRole: c.peerRole || 'IT Officer', peerHandle: h });
+        }
+      });
+
+      Object.values(state.activeOfficers || {}).forEach(off => {
+        const h = normalizeHandle(off.handle);
+        if (h && h !== myHandle && !map.has(h)) {
+          map.set(h, { peerName: off.name || h, peerRole: `${off.role || 'IT Officer'} • LIVE`, peerHandle: h });
+        }
+      });
+
+      state.directMessages.forEach(m => {
+        const sender = normalizeHandle(m.senderHandle || '');
+        const recipient = normalizeHandle(m.recipientHandle || m.peerHandle || '');
+        const otherHandle = sender === myHandle ? recipient : sender;
+        if (otherHandle && otherHandle !== myHandle && !map.has(otherHandle)) {
+          const displayName = sender === myHandle ? (m.recipientName || otherHandle) : (m.senderName || otherHandle);
+          map.set(otherHandle, { peerName: displayName, peerRole: 'IT Officer', peerHandle: otherHandle });
+        }
+      });
+
+      map.delete(myHandle);
+
+      let contacts = Array.from(map.values());
+      if (state.connectedOnlyChat) {
+        contacts = contacts.filter(c => connectedHandles.has(c.peerHandle));
+      }
+      return contacts;
+    }
+
+    function ensureActivePeer() {
+      const contacts = getChatContacts();
+      if (contacts.length && !contacts.some(c => c.peerHandle === state.activePeerHandle)) {
+        state.activePeerHandle = contacts[0].peerHandle;
+      }
+    }
+
+    function messageBelongsToActiveThread(m, activePeer) {
+      const myHandle = normalizeHandle(state.profile.handle);
+      const peer = normalizeHandle(activePeer);
+      const sender = normalizeHandle(m.senderHandle || '');
+      const recipient = normalizeHandle(m.recipientHandle || '');
+
+      if (recipient && sender) {
+        return (sender === myHandle && recipient === peer) || (sender === peer && recipient === myHandle);
+      }
+      return normalizeHandle(m.peerHandle || '') === peer;
+    }
+
+    function renderChatContacts() {
+      const strip = document.getElementById('chatContactStrip');
+      if (!strip) return;
+      const contacts = getChatContacts();
+      if (!contacts.length) {
+        strip.innerHTML = `<span class="text-[11px] text-slate-400">No connected officers match filter.</span>`;
+        renderChatHeader();
+        return;
+      }
+
+      const connectedHandles = new Set(state.connections.filter(c => c.status === 'connected').map(c => normalizeHandle(c.peerHandle)));
+      strip.innerHTML = contacts.map(c => {
+        const active = c.peerHandle === state.activePeerHandle;
+        return `
+          <button type="button" data-peer="${escapeHtml(c.peerHandle)}"
+            class="select-peer-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-semibold shrink-0 border transition ${
+              active ? 'bg-indigo-600 text-white border-indigo-600' : 'bg-white text-slate-700 hover:bg-slate-100 border-slate-200'
+            }">
+            <span>${escapeHtml(c.peerName.split(' ')[0])}</span>
+            ${connectedHandles.has(c.peerHandle) ? `<span class="text-[10px] ${active ? 'text-cyan-200' : 'text-emerald-600'}">●</span>` : ''}
+          </button>
+        `;
+      }).join('');
+      renderChatHeader();
+    }
+
+    function buildPeerInviteMessage(peerHandle = '') {
+      const r = normalizeRoom(state.roomCode);
+      const url = buildShareUrl(r);
+      const cleanPeer = peerHandle ? normalizeHandle(peerHandle) : '';
+      return cleanPeer
+        ? `Hi ${cleanPeer}, join RWD IT Officer Hub room ${r} here: ${url}`
+        : `Join RWD IT Officer Hub room ${r} here: ${url}`;
+    }
+
+    function renderChatHeader() {
+      const bar = document.getElementById('activeChatHeaderBar');
+      if (!bar) return;
+      const contacts = getChatContacts();
+      const current = contacts.find(c => c.peerHandle === state.activePeerHandle);
+      const actionsHtml = `
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" class="chat-invite-btn px-2 py-0.5 rounded-md bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold transition">
+            Invite Link
+          </button>
+          <button type="button" class="chat-add-officer-btn px-2 py-0.5 rounded-md bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 text-[10px] font-semibold transition">
+            + Officer
+          </button>
+        </div>
+      `;
+      if (!current) {
+        bar.innerHTML = `
+          <span class="text-slate-500 truncate">Select or add an officer</span>
+          ${actionsHtml}
+        `;
+        return;
+      }
+      bar.innerHTML = `
+        <div class="min-w-0">
+          <span class="font-bold text-slate-900">${escapeHtml(current.peerName)}</span>
+          <span class="text-[11px] text-indigo-600 ml-1">${escapeHtml(current.peerRole)}</span>
+        </div>
+        ${actionsHtml}
+      `;
+    }
+
+    function renderChatThread() {
+      const box = document.getElementById('chatThreadBox');
+      if (!box) return;
+      const allowDelete = canDeleteData();
+      const myHandle = normalizeHandle(state.profile.handle);
+      const thread = state.directMessages.filter(m => messageBelongsToActiveThread(m, state.activePeerHandle));
+
+      if (!thread.length) {
+        box.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No live messages with <strong class="text-slate-600">${escapeHtml(state.activePeerHandle)}</strong> yet. Send a message below to start communicating in room <strong class="font-mono text-slate-600">${escapeHtml(state.roomCode)}</strong>.</div>`;
+        return;
+      }
+
+      box.innerHTML = thread.map(m => {
+        const mine = normalizeHandle(m.senderHandle) === myHandle;
+        return `
+          <div class="flex flex-col ${mine ? 'items-end' : 'items-start'} space-y-1">
+            <div class="max-w-[85%] rounded-2xl px-3 py-2 text-xs shadow-2xs ${
+              mine ? 'bg-indigo-600 text-white rounded-br-sm' : 'bg-white text-slate-800 border border-slate-200/90 rounded-bl-sm'
+            }">
+              ${!mine ? `<div class="text-[10px] font-bold text-indigo-600 mb-0.5">${escapeHtml(m.senderName || m.senderHandle)}</div>` : ''}
+              ${m.photoDataUrl ? `
+                <img src="${m.photoDataUrl}" alt="Direct message photo"
+                  data-lb-src="${m.photoDataUrl}"
+                  data-lb-caption="Direct message photo from ${escapeHtml(m.senderName || m.senderHandle)}"
+                  class="lb-open rounded-xl max-h-40 w-full object-cover mb-1.5 cursor-zoom-in border border-black/10" />
+              ` : ''}
+              ${m.text ? `<p class="whitespace-pre-wrap break-words leading-relaxed">${escapeHtml(m.text)}</p>` : ''}
+            </div>
+            <div class="flex items-center gap-2 px-1">
+              <span class="text-[10px] font-mono text-slate-400">${formatRelativeTime(m.createdAt)}</span>
+              ${allowDelete ? `
+                <button type="button" data-msg-id="${escapeHtml(m.id)}" class="delete-msg-btn text-[10px] font-semibold text-rose-600 hover:underline">Delete</button>
+              ` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      box.scrollTop = box.scrollHeight;
+    }
+
+    // =========================================================================
+    // 9. MODALS, DRAWERS, LIGHTBOX & TOASTS
+    // =========================================================================
+    function mirrorMobileDrawers() {
+      const leftSrc = document.getElementById('leftSidebarDesktop');
+      const leftDst = document.getElementById('mobileLeftMount');
+      if (leftSrc && leftDst) leftDst.innerHTML = leftSrc.innerHTML;
+
+      const rightSrc = document.getElementById('rightPanelDesktop');
+      const rightDst = document.getElementById('mobileRightMount');
+      if (rightSrc && rightDst) rightDst.innerHTML = rightSrc.innerHTML;
+    }
+
+    function toggleDrawer(id, open) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      if (open) {
+        mirrorMobileDrawers();
+        el.classList.remove('hidden');
+      } else {
+        el.classList.add('hidden');
+      }
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function openLightbox(src, caption = '') {
+      if (!src) return;
+      document.getElementById('lightboxImageEl').src = src;
+      document.getElementById('lightboxCaptionEl').textContent = caption;
+      openModal('photoLightboxModal');
+    }
+
+    function showToast(message, variant = 'info') {
+      const stack = document.getElementById('toastStack');
+      if (!stack) return;
+      const tone = {
+        success: 'bg-emerald-950 text-emerald-100 border-emerald-700',
+        error: 'bg-rose-950 text-rose-100 border-rose-700',
+        warn: 'bg-amber-950 text-amber-100 border-amber-700',
+        info: 'bg-slate-900 text-white border-slate-700'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-semibold shadow-lg anim-card ${tone[variant] || tone.info}`;
+      el.textContent = message;
+      stack.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2800);
+    }
+
+    function copyText(text, successMsg) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(successMsg, 'success'))
+            .catch(() => fallbackCopy(text, successMsg));
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (_) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'success');
+      } catch (_) {
+        showToast('Copy not supported in this browser.', 'warn');
+      } finally {
+        ta.remove();
+      }
+    }
+
+    function parseFirebaseInput(raw) {
+      const trimmed = String(raw || '').trim();
+      if (!trimmed) throw new Error('Firebase config is empty.');
+      try {
+        return JSON.parse(trimmed);
+      } catch (_) {
+        const normalized = trimmed
+          .replace(/^(const|let|var)\s+\w+\s*=\s*/i, '')
+          .replace(/;\s*$/, '')
+          .replace(/([{,]\s*)([a-zA-Z0-9_]+)\s*:/g, '$1"$2":')
+          .replace(/'/g, '"');
+        return JSON.parse(normalized);
+      }
+    }
+
+    function setComposerPhoto(dataUrl) {
+      state.composerPhoto = dataUrl || null;
+      const box = document.getElementById('composerPhotoPreviewBox');
+      const img = document.getElementById('composerPhotoPreviewImg');
+      if (state.composerPhoto) {
+        img.src = state.composerPhoto;
+        box.classList.remove('hidden');
+      } else {
+        img.src = '';
+        document.getElementById('composerPhotoCaptionInput').value = '';
+        box.classList.add('hidden');
+      }
+    }
+
+    function setChatPhoto(dataUrl) {
+      state.chatPhoto = dataUrl || null;
+      const bar = document.getElementById('chatPhotoPreviewBar');
+      const thumb = document.getElementById('chatPhotoPreviewThumb');
+      if (state.chatPhoto) {
+        thumb.src = state.chatPhoto;
+        bar.classList.remove('hidden');
+      } else {
+        thumb.src = '';
+        bar.classList.add('hidden');
+      }
+    }
+
+    function switchRoom(rawRoom) {
+      const nextRoom = normalizeRoom(rawRoom);
+      state.roomCode = nextRoom;
+      syncRoomToUrl(nextRoom, true);
+      setupBroadcastChannel();
+      closeModal('shareHubModal');
+      toggleDrawer('mobileLeftDrawer', false);
+
+      state.alerts.initializedPosts = false;
+      state.alerts.initializedMsgs = false;
+      if (state.sync.mode === 'firebase' && state.sync.db) {
+        attachRoomListeners(nextRoom);
+      } else {
+        const snap = loadLocalRoom(nextRoom);
+        state.posts = snap.posts;
+        state.connections = snap.connections;
+        state.directMessages = snap.directMessages;
+        resetAlertBaselinesForRoom();
+        ensureActivePeer();
+      }
+      announceOfficerPresence();
+      renderAll();
+      restoreVaultPhotosAndRefresh();
+      showToast(`Joined live room ${nextRoom}`, 'success');
+    }
+
+    function openAdminProfileModal() {
+      document.getElementById('profileNameInput').value = state.profile.name;
+      document.getElementById('profileRoleInput').value = state.profile.role;
+      document.getElementById('profileHandleInput').value = state.profile.handle;
+
+      document.getElementById('adminNameInput').value = isSirBenIdentity(state.profile.name, state.profile.handle)
+        ? state.profile.name
+        : 'Sir Ben';
+      document.getElementById('adminHandleInput').value = isSirBenIdentity(state.profile.name, state.profile.handle)
+        ? state.profile.handle
+        : '@sir.ben';
+      document.getElementById('adminPasskeyInput').value = state.isSirBenAdmin ? SIR_BEN_PASSKEY : '';
+
+      renderIdentityAndAdmin();
+      renderRoomBadges();
+      openModal('adminProfileModal');
+    }
+
+    function openShareModal() {
+      const r = normalizeRoom(state.roomCode);
+      document.getElementById('modalRoomCodeInput').value = r;
+      document.getElementById('shareableUrlInput').value = buildShareUrl(r);
+      openModal('shareHubModal');
+    }
+
+    function openAddColleagueModal() {
+      document.getElementById('colleagueNameInput').value = '';
+      document.getElementById('colleagueRoleInput').value = 'IT Officer';
+      document.getElementById('colleagueHandleInput').value = '';
+      document.getElementById('colleagueNoteInput').value = '';
+      openModal('addColleagueModal');
+    }
+
+    function openFirebaseModal() {
+      const saved = loadFirebaseConfig();
+      const ta = document.getElementById('firebaseConfigTextarea');
+      if (saved && ta) {
+        ta.value = JSON.stringify(saved, null, 2);
+      }
+      document.getElementById('firebaseStatusMsg').textContent = '';
+      openModal('firebaseConfigModal');
+    }
+
+    // =========================================================================
+    // 10. EVENT LISTENERS & INITIALIZATION
+    // =========================================================================
+    const TAB_ID = `tab_${Date.now()}_${Math.random().toString(36).slice(2, 8)}`;
+
+    function bindEvents() {
+      // Cross-tab storage listener fallback for live local communication
+      window.addEventListener('storage', e => {
+        if (!e.key) return;
+        const roomKey = STORAGE_KEYS.ROOM_PREFIX + normalizeRoom(state.roomCode);
+        if (e.key === roomKey && state.sync.mode !== 'firebase') {
+          const snap = loadLocalRoom(state.roomCode);
+          state.posts = snap.posts;
+          state.connections = snap.connections;
+          state.directMessages = snap.directMessages;
+          processIncomingPostsAlerts(state.posts);
+          processIncomingChatAlerts(state.directMessages);
+          ensureActivePeer();
+          renderFeed();
+          renderChannelNav();
+          renderColleaguesPanel();
+          renderChatContacts();
+          renderChatThread();
+          renderStats();
+          mirrorMobileDrawers();
+        }
+      });
+
+      // Search inputs
+      ['desktopSearchInput', 'mobileSearchInput'].forEach(id => {
+        document.getElementById(id)?.addEventListener('input', e => {
+          state.searchQuery = e.target.value || '';
+          const twinId = id === 'desktopSearchInput' ? 'mobileSearchInput' : 'desktopSearchInput';
+          const twin = document.getElementById(twinId);
+          if (twin && twin.value !== state.searchQuery) twin.value = state.searchQuery;
+          renderCategoryPills();
+          renderFeed();
+        });
+      });
+
+      document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+        state.activeChannelId = 'all-ops';
+        state.activeCategory = 'All';
+        state.searchQuery = '';
+        ['desktopSearchInput', 'mobileSearchInput'].forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.value = '';
+        });
+        renderAll();
+      });
+
+      // Delegated clicks
+      document.addEventListener('click', e => {
+        const chBtn = e.target.closest('.channel-nav-btn');
+        if (chBtn?.dataset.channelId) {
+          state.activeChannelId = chBtn.dataset.channelId;
+          renderChannelNav();
+          renderCategoryPills();
+          renderRoomBadges();
+          renderFeed();
+          toggleDrawer('mobileLeftDrawer', false);
+          return;
+        }
+
+        const catBtn = e.target.closest('.category-pill-btn');
+        if (catBtn?.dataset.category) {
+          state.activeCategory = catBtn.dataset.category;
+          renderCategoryPills();
+          renderFeed();
+          return;
+        }
+
+        const lbEl = e.target.closest('.lb-open');
+        if (lbEl) {
+          openLightbox(lbEl.dataset.lbSrc || lbEl.src, lbEl.dataset.lbCaption || '');
+          return;
+        }
+
+        const rxBtn = e.target.closest('.rx-toggle-btn');
+        if (rxBtn) {
+          const post = state.posts.find(p => p.id === rxBtn.dataset.postId);
+          if (!post) return;
+          const key = rxBtn.dataset.rx;
+          const nextRx = {
+            ack: [...(post.reactions?.ack || [])],
+            like: [...(post.reactions?.like || [])],
+            alert: [...(post.reactions?.alert || [])],
+            thanks: [...(post.reactions?.thanks || [])]
+          };
+          const list = nextRx[key] || [];
+          const idx = list.indexOf(state.profile.handle);
+          if (idx >= 0) list.splice(idx, 1);
+          else list.push(state.profile.handle);
+          nextRx[key] = list;
+          updatePost(post.id, { reactions: nextRx });
+          return;
+        }
+
+        const cmtToggle = e.target.closest('.comment-drawer-btn');
+        if (cmtToggle) {
+          const id = cmtToggle.dataset.postId;
+          if (state.openCommentDrawers.has(id)) state.openCommentDrawers.delete(id);
+          else state.openCommentDrawers.add(id);
+          saveConversationPreferences();
+          renderFeed();
+          return;
+        }
+
+        const remCmtPhoto = e.target.closest('.remove-cmt-photo-btn');
+        if (remCmtPhoto) {
+          delete state.commentPhotos[remCmtPhoto.dataset.postId];
+          renderFeed();
+          return;
+        }
+
+        const pinBtn = e.target.closest('.pin-toggle-btn');
+        if (pinBtn) {
+          const post = state.posts.find(p => p.id === pinBtn.dataset.postId);
+          if (post) {
+            updatePost(post.id, { pinned: !post.pinned });
+            showToast(post.pinned ? 'Post unpinned.' : 'Post pinned to top.', 'info');
+          }
+          return;
+        }
+
+        const delPostBtn = e.target.closest('.delete-post-btn');
+        if (delPostBtn) {
+          deletePost(delPostBtn.dataset.postId);
+          return;
+        }
+
+        const delCmtBtn = e.target.closest('.delete-comment-btn');
+        if (delCmtBtn) {
+          deleteComment(delCmtBtn.dataset.postId, delCmtBtn.dataset.commentId);
+          return;
+        }
+
+        const delMsgBtn = e.target.closest('.delete-msg-btn');
+        if (delMsgBtn) {
+          deleteDirectMessage(delMsgBtn.dataset.msgId);
+          return;
+        }
+
+        const colTab = e.target.closest('.colleague-tab-btn');
+        if (colTab) {
+          state.colleagueTab = colTab.dataset.colTab;
+          renderColleaguesPanel();
+          return;
+        }
+
+        const quickReq = e.target.closest('.quick-request-btn');
+        if (quickReq) {
+          const handle = normalizeHandle(quickReq.dataset.handle);
+          const name = quickReq.dataset.name || handle;
+          const role = quickReq.dataset.role || 'IT Officer';
+          saveConnection({
+            id: `conn_${handle.replace(/[^a-z0-9]/g, '')}_${Date.now()}`,
+            peerName: name,
+            peerRole: role,
+            peerHandle: handle,
+            status: 'outgoing',
+            note: `Connection request sent in ${state.roomCode}`
+          });
+          showToast(`Connection request sent to ${handle}`, 'success');
+          return;
+        }
+
+        const acceptConn = e.target.closest('.accept-conn-btn');
+        if (acceptConn) {
+          const found = state.connections.find(c => c.id === acceptConn.dataset.connId);
+          if (found) {
+            saveConnection({ ...found, status: 'connected' });
+            showToast(`Connected with ${found.peerName}!`, 'success');
+          }
+          return;
+        }
+
+        const delConn = e.target.closest('.delete-conn-btn');
+        if (delConn) {
+          deleteConnection(delConn.dataset.connId);
+          return;
+        }
+
+        const peerBtn = e.target.closest('.select-peer-btn');
+        if (peerBtn) {
+          state.activePeerHandle = normalizeHandle(peerBtn.dataset.peer);
+          saveConversationPreferences();
+          renderColleaguesPanel();
+          renderChatContacts();
+          renderChatThread();
+          return;
+        }
+
+        if (e.target.closest('#sidebarEditProfileBtn') || e.target.closest('#sidebarQuickAdminBtn')) {
+          toggleDrawer('mobileLeftDrawer', false);
+          openAdminProfileModal();
+          return;
+        }
+        if (e.target.closest('#sidebarRoomBtn') || e.target.closest('#sidebarShareBtn')) {
+          toggleDrawer('mobileLeftDrawer', false);
+          openShareModal();
+          return;
+        }
+        if (e.target.closest('#openAddColleagueBtn') || e.target.closest('.chat-add-officer-btn')) {
+          openAddColleagueModal();
+          return;
+        }
+        if (e.target.closest('.chat-invite-btn')) {
+          const inviteText = buildPeerInviteMessage(state.activePeerHandle);
+          const msgInput = document.getElementById('chatMessageInput');
+          if (msgInput) {
+            msgInput.value = inviteText;
+            msgInput.focus();
+          }
+          copyText(inviteText, 'Copied chat invite link to clipboard!');
+          return;
+        }
+      });
+
+      // Delegated change events (comment photo upload + connected-only chat filter)
+      document.addEventListener('change', async e => {
+        const cmtFile = e.target.closest('.cmt-file-input');
+        if (cmtFile?.files?.[0]) {
+          const postId = cmtFile.dataset.postId;
+          try {
+            state.commentPhotos[postId] = await compressImageFile(cmtFile.files[0], 800, 0.76);
+            state.openCommentDrawers.add(postId);
+            renderFeed();
+            showToast('Photo attached to comment.', 'info');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+          cmtFile.value = '';
+          return;
+        }
+
+        const connFilter = e.target.closest('#friendsOnlyToggle');
+        if (connFilter) {
+          state.connectedOnlyChat = connFilter.checked;
+          ensureActivePeer();
+          renderChatContacts();
+          renderChatThread();
+        }
+      });
+
+      // Delegated comment submit
+      document.addEventListener('submit', e => {
+        const form = e.target.closest('.comment-form');
+        if (!form) return;
+        e.preventDefault();
+        const postId = form.dataset.postId;
+        const input = form.querySelector('.cmt-text-input');
+        const text = (input?.value || '').trim();
+        const photoDataUrl = state.commentPhotos[postId] || null;
+
+        if (!text && !photoDataUrl) {
+          showToast('Type a comment or attach a photo.', 'warn');
+          return;
+        }
+        const post = state.posts.find(p => p.id === postId);
+        if (!post) return;
+
+        const nextComments = [
+          ...(Array.isArray(post.comments) ? post.comments : []),
+          {
+            id: `cmt_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+            authorName: state.profile.name,
+            authorRole: state.profile.role,
+            authorHandle: state.profile.handle,
+            text,
+            photoDataUrl,
+            createdAt: Date.now()
+          }
+        ];
+        delete state.commentPhotos[postId];
+        state.openCommentDrawers.add(postId);
+        updatePost(postId, { comments: nextComments });
+      });
+
+      // Composer photo picker, drag-drop, preset photos & publish
+      const compFile = document.getElementById('composerPhotoFileInput');
+      compFile?.addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          setComposerPhoto(await compressImageFile(file, 1024, 0.78));
+          showToast('Photo attached to post.', 'success');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        compFile.value = '';
+      });
+
+      const dropZone = document.getElementById('composerDropZone');
+      if (dropZone) {
+        ['dragenter', 'dragover'].forEach(ev => {
+          dropZone.addEventListener(ev, e => {
+            e.preventDefault();
+            dropZone.classList.add('border-indigo-500', 'bg-indigo-50/50');
+          });
+        });
+        ['dragleave', 'drop'].forEach(ev => {
+          dropZone.addEventListener(ev, e => {
+            e.preventDefault();
+            dropZone.classList.remove('border-indigo-500', 'bg-indigo-50/50');
+          });
+        });
+        dropZone.addEventListener('drop', async e => {
+          const file = e.dataTransfer?.files?.[0];
+          if (!file) return;
+          try {
+            setComposerPhoto(await compressImageFile(file, 1024, 0.78));
+            showToast('Dropped photo attached.', 'success');
+          } catch (err) {
+            showToast(err.message, 'error');
+          }
+        });
+      }
+
+      document.querySelectorAll('.preset-photo-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const k = btn.dataset.preset;
+          if (SAMPLE_PHOTOS[k]) {
+            setComposerPhoto(SAMPLE_PHOTOS[k]);
+            document.getElementById('composerPhotoCaptionInput').value =
+              k === 'rack' ? 'Server Rack B-02 Hardware Check' : 'Core Switch & VLAN Topology Snapshot';
+            showToast('Sample IT photo attached.', 'info');
+          }
+        });
+      });
+
+      document.getElementById('removeComposerPhotoBtn')?.addEventListener('click', () => setComposerPhoto(null));
+
+      document.getElementById('publishPostBtn')?.addEventListener('click', () => {
+        const contentEl = document.getElementById('composerContentInput');
+        const catEl = document.getElementById('composerCategorySelect');
+        const prioEl = document.getElementById('composerPrioritySelect');
+        const pinEl = document.getElementById('composerPinCheckbox');
+        const capEl = document.getElementById('composerPhotoCaptionInput');
+
+        const content = (contentEl.value || '').trim();
+        if (!content && !state.composerPhoto) {
+          showToast('Write an IT update or attach a photo first.', 'warn');
+          return;
+        }
+
+        const chObj = CHANNELS.find(c => c.category === catEl.value) || CHANNELS[0];
+        const post = {
+          id: `post_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+          authorName: state.profile.name,
+          authorRole: state.profile.role,
+          authorHandle: normalizeHandle(state.profile.handle),
+          channelId: chObj.id,
+          category: catEl.value,
+          priority: prioEl.value,
+          pinned: Boolean(pinEl.checked),
+          content,
+          photoDataUrl: state.composerPhoto,
+          photoCaption: (capEl.value || '').trim(),
+          createdAt: Date.now(),
+          reactions: { ack: [], like: [], alert: [], thanks: [] },
+          comments: []
+        };
+
+        contentEl.value = '';
+        pinEl.checked = false;
+        setComposerPhoto(null);
+        createPost(post);
+        showToast('Published live to RWD INFORMATION TECHNOLOGY OFFICER HUB!', 'success');
+      });
+
+      // Live Direct Officer Chat photo & submit
+      const chatFile = document.getElementById('chatPhotoFileInput');
+      chatFile?.addEventListener('change', async e => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        try {
+          setChatPhoto(await compressImageFile(file, 900, 0.76));
+          showToast('Picture attached to direct message.', 'info');
+        } catch (err) {
+          showToast(err.message, 'error');
+        }
+        chatFile.value = '';
+      });
+
+      document.getElementById('clearChatPhotoBtn')?.addEventListener('click', () => setChatPhoto(null));
+
+      document.getElementById('chatComposerForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const input = document.getElementById('chatMessageInput');
+        const text = (input.value || '').trim();
+        const photoDataUrl = state.chatPhoto;
+
+        if (!text && !photoDataUrl) return;
+        const recipient = normalizeHandle(state.activePeerHandle);
+        if (!recipient) {
+          showToast('Select or add an officer first.', 'warn');
+          return;
+        }
+
+        const contacts = getChatContacts();
+        const targetContact = contacts.find(c => c.peerHandle === recipient);
+
+        const msg = {
+          id: `dm_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          peerHandle: recipient,
+          recipientHandle: recipient,
+          recipientName: targetContact?.peerName || recipient,
+          senderHandle: normalizeHandle(state.profile.handle),
+          senderName: state.profile.name,
+          text,
+          photoDataUrl,
+          createdAt: Date.now()
+        };
+
+        input.value = '';
+        setChatPhoto(null);
+        appendDirectMessage(msg);
+      });
+
+      // Share Hub modal
+      document.getElementById('openShareModalBtn')?.addEventListener('click', openShareModal);
+      document.getElementById('headerRoomSwitchBtn')?.addEventListener('click', openShareModal);
+      document.getElementById('mobileRoomBtn')?.addEventListener('click', openShareModal);
+      document.getElementById('closeShareHubBtn')?.addEventListener('click', () => closeModal('shareHubModal'));
+      document.getElementById('shareHubModal')?.addEventListener('click', e => {
+        if (e.target.id === 'shareHubModal') closeModal('shareHubModal');
+      });
+      document.getElementById('modalRoomCodeInput')?.addEventListener('input', e => {
+        document.getElementById('shareableUrlInput').value = buildShareUrl(e.target.value);
+      });
+      document.getElementById('copyRoomCodeBtn')?.addEventListener('click', () => {
+        const r = normalizeRoom(document.getElementById('modalRoomCodeInput').value);
+        copyText(r, `Copied room code: ${r}`);
+      });
+      document.getElementById('copyShareUrlBtn')?.addEventListener('click', () => {
+        const r = normalizeRoom(document.getElementById('modalRoomCodeInput').value);
+        const url = buildShareUrl(r);
+        document.getElementById('shareableUrlInput').value = url;
+        copyText(url, 'Copied shareable hub link!');
+      });
+      document.getElementById('switchRoomBtn')?.addEventListener('click', () => {
+        switchRoom(document.getElementById('modalRoomCodeInput').value);
+      });
+      document.getElementById('nativeShareHubBtn')?.addEventListener('click', async () => {
+        const r = normalizeRoom(document.getElementById('modalRoomCodeInput').value);
+        const url = buildShareUrl(r);
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: 'RWD INFORMATION TECHNOLOGY OFFICER HUB',
+              text: `Join IT Officer Hub room ${r} for live operations & comms.`,
+              url
+            });
+            return;
+          } catch (_) {}
+        }
+        copyText(url, 'Copied shareable hub link!');
+      });
+
+      // Admin & Profile modal
+      document.getElementById('openAdminProfileModalBtn')?.addEventListener('click', openAdminProfileModal);
+      document.getElementById('headerAdminPillBtn')?.addEventListener('click', openAdminProfileModal);
+      document.getElementById('mobileAdminBtn')?.addEventListener('click', openAdminProfileModal);
+      document.getElementById('closeAdminProfileModalBtn')?.addEventListener('click', () => closeModal('adminProfileModal'));
+      document.getElementById('adminProfileModal')?.addEventListener('click', e => {
+        if (e.target.id === 'adminProfileModal') closeModal('adminProfileModal');
+      });
+
+      document.getElementById('fillSirBenProfileBtn')?.addEventListener('click', () => {
+        document.getElementById('profileNameInput').value = 'Sir Ben';
+        document.getElementById('profileHandleInput').value = '@sir.ben';
+      });
+
+      document.getElementById('profileSettingsForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('profileNameInput').value.trim();
+        const role = document.getElementById('profileRoleInput').value.trim() || 'IT Officer';
+        const handle = normalizeHandle(document.getElementById('profileHandleInput').value);
+        if (!name) return;
+
+        state.profile = { name, role, handle };
+        if (!isSirBenIdentity(name, handle)) {
+          state.isSirBenAdmin = false;
+          saveAdminSession(false);
+        }
+        saveProfile(state.profile);
+        announceOfficerPresence();
+        renderAll();
+        closeModal('adminProfileModal');
+        showToast(`Saved live profile for ${name} (${handle})`, 'success');
+      });
+
+      document.getElementById('sirBenVerifyForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const adminName = document.getElementById('adminNameInput').value.trim() || 'Sir Ben';
+        const adminHandle = normalizeHandle(document.getElementById('adminHandleInput').value || '@sir.ben');
+        const passkey = (document.getElementById('adminPasskeyInput').value || '').trim();
+
+        if (!isSirBenIdentity(adminName, adminHandle)) {
+          showToast('Sir Ben Admin mode requires name "Sir Ben" or handle "@sir.ben".', 'error');
+          return;
+        }
+        if (passkey !== SIR_BEN_PASSKEY) {
+          showToast('Invalid Admin Passkey. Use RWD-BEN-ADMIN.', 'error');
+          return;
+        }
+
+        state.profile = {
+          name: adminName,
+          role: state.profile.role || 'IT Admin',
+          handle: adminHandle
+        };
+        state.isSirBenAdmin = true;
+        saveProfile(state.profile);
+        saveAdminSession(true);
+        announceOfficerPresence();
+        renderAll();
+        closeModal('adminProfileModal');
+        showToast('Sir Ben (Admin — Delete Enabled) unlocked.', 'success');
+      });
+
+      document.getElementById('lockAdminBtn')?.addEventListener('click', () => {
+        state.isSirBenAdmin = false;
+        saveAdminSession(false);
+        renderAll();
+        showToast('Switched to Officer View (Delete Locked).', 'info');
+      });
+
+      document.getElementById('resetRoomDataBtn')?.addEventListener('click', async () => {
+        await resetRoomData();
+        closeModal('adminProfileModal');
+      });
+
+      // Add Colleague modal
+      document.getElementById('closeAddColleagueBtn')?.addEventListener('click', () => closeModal('addColleagueModal'));
+      document.getElementById('cancelAddColleagueBtn')?.addEventListener('click', () => closeModal('addColleagueModal'));
+      document.getElementById('addColleagueModal')?.addEventListener('click', e => {
+        if (e.target.id === 'addColleagueModal') closeModal('addColleagueModal');
+      });
+      document.getElementById('addColleagueForm')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const peerName = document.getElementById('colleagueNameInput').value.trim();
+        const peerRole = document.getElementById('colleagueRoleInput').value.trim() || 'IT Officer';
+        const peerHandle = normalizeHandle(document.getElementById('colleagueHandleInput').value);
+        const note = document.getElementById('colleagueNoteInput').value.trim() || 'IT officer connection request';
+
+        if (!peerName || peerHandle === normalizeHandle(state.profile.handle)) {
+          showToast('Enter a valid officer name and a handle different from your own.', 'warn');
+          return;
+        }
+
+        saveConnection({
+          id: `conn_${peerHandle.replace(/[^a-z0-9]/g, '')}_${Date.now()}`,
+          peerName,
+          peerRole,
+          peerHandle,
+          status: 'outgoing',
+          note
+        });
+        state.colleagueTab = 'requests';
+        closeModal('addColleagueModal');
+        showToast(`Sent connection request to ${peerName} (${peerHandle})`, 'success');
+      });
+
+      // Firebase Config modal
+      document.getElementById('openFirebaseModalBtn')?.addEventListener('click', openFirebaseModal);
+      document.getElementById('syncStatusPillBtn')?.addEventListener('click', openFirebaseModal);
+      document.getElementById('closeFirebaseModalBtn')?.addEventListener('click', () => closeModal('firebaseConfigModal'));
+      document.getElementById('firebaseConfigModal')?.addEventListener('click', e => {
+        if (e.target.id === 'firebaseConfigModal') closeModal('firebaseConfigModal');
+      });
+      document.getElementById('insertFirebaseTemplateBtn')?.addEventListener('click', () => {
+        document.getElementById('firebaseConfigTextarea').value = JSON.stringify({
+          apiKey: 'AIzaSyExampleKey1234567890',
+          authDomain: 'rwd-ito-hub.firebaseapp.com',
+          projectId: 'rwd-ito-hub',
+          storageBucket: 'rwd-ito-hub.appspot.com',
+          messagingSenderId: '9876543210',
+          appId: '1:9876543210:web:abcdef123456'
+        }, null, 2);
+      });
+      document.getElementById('connectFirebaseBtn')?.addEventListener('click', async () => {
+        const raw = document.getElementById('firebaseConfigTextarea').value;
+        try {
+          const cfg = parseFirebaseInput(raw);
+          localStorage.setItem(STORAGE_KEYS.FIREBASE_CFG, JSON.stringify(cfg));
+          await initFirebaseSync(cfg, true);
+        } catch (err) {
+          const msg = document.getElementById('firebaseStatusMsg');
+          msg.textContent = `Config parse error: ${err.message}`;
+          msg.className = 'text-xs text-rose-600 font-semibold';
+        }
+      });
+      document.getElementById('activateLocalDemoBtn')?.addEventListener('click', () => {
+        try { localStorage.removeItem(STORAGE_KEYS.FIREBASE_CFG); } catch (_) {}
+        switchToLocalDemoMode(true);
+      });
+
+      // Lightbox & Escape key
+      document.getElementById('closeLightboxBtn')?.addEventListener('click', () => closeModal('photoLightboxModal'));
+      document.getElementById('photoLightboxModal')?.addEventListener('click', e => {
+        if (e.target.id === 'photoLightboxModal') closeModal('photoLightboxModal');
+      });
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') {
+          ['photoLightboxModal', 'shareHubModal', 'adminProfileModal', 'addColleagueModal', 'firebaseConfigModal'].forEach(closeModal);
+          toggleDrawer('mobileLeftDrawer', false);
+          toggleDrawer('mobileRightDrawer', false);
+        }
+      });
+
+      // Mobile drawers
+      document.getElementById('openLeftDrawerBtn')?.addEventListener('click', () => toggleDrawer('mobileLeftDrawer', true));
+      document.getElementById('closeMobileLeftBtn')?.addEventListener('click', () => toggleDrawer('mobileLeftDrawer', false));
+      document.getElementById('mobileLeftBackdrop')?.addEventListener('click', () => toggleDrawer('mobileLeftDrawer', false));
+
+      document.getElementById('openRightDrawerBtn')?.addEventListener('click', () => toggleDrawer('mobileRightDrawer', true));
+      document.getElementById('closeMobileRightBtn')?.addEventListener('click', () => toggleDrawer('mobileRightDrawer', false));
+      document.getElementById('mobileRightBackdrop')?.addEventListener('click', () => toggleDrawer('mobileRightDrawer', false));
+
+      document.getElementById('alertToggleBtn')?.addEventListener('click', async () => {
+        if (state.alerts.soundEnabled && state.alerts.browserNotifEnabled) {
+          state.alerts.soundEnabled = true;
+          state.alerts.browserNotifEnabled = false;
+          saveAlertSettings();
+          updateAlertUi();
+          showToast('Browser notifications off; sound chime still active.', 'info');
+        } else if (state.alerts.soundEnabled && !state.alerts.browserNotifEnabled) {
+          state.alerts.soundEnabled = false;
+          state.alerts.browserNotifEnabled = false;
+          saveAlertSettings();
+          updateAlertUi();
+          showToast('Alerts muted.', 'info');
+        } else {
+          state.alerts.soundEnabled = true;
+          state.alerts.browserNotifEnabled = true;
+          saveAlertSettings();
+          const perm = await requestBrowserNotificationPermission();
+          updateAlertUi();
+          playAlertChime('chat');
+          if (perm === 'granted') {
+            showToast('Sound alert & browser notifications enabled!', 'success');
+          } else if (perm === 'denied') {
+            showToast('Sound enabled (browser notifications blocked in browser settings).', 'warn');
+          } else {
+            showToast('Sound alert enabled.', 'success');
+          }
+        }
+      });
+
+      const restoreTitle = () => {
+        if (state.alerts.unreadTitleTimer) {
+          clearInterval(state.alerts.unreadTitleTimer);
+          state.alerts.unreadTitleTimer = null;
+        }
+        document.title = state.alerts.baseTitle;
+      };
+      window.addEventListener('focus', restoreTitle);
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') restoreTitle();
+      });
+    }
+
+    // =========================================================================
+    // 11. BOOTSTRAP
+    // =========================================================================
+    function bootstrap() {
+      loadAlertSettings();
+      const snap = loadLocalRoom(state.roomCode);
+      state.posts = snap.posts;
+      state.connections = snap.connections;
+      state.directMessages = snap.directMessages;
+      resetAlertBaselinesForRoom();
+      ensureActivePeer();
+
+      setupBroadcastChannel();
+      bindEvents();
+      renderAll();
+      updateAlertUi();
+      restoreVaultPhotosAndRefresh();
+      if ('Notification' in window && Notification.permission === 'default' && state.alerts.browserNotifEnabled) {
+        requestBrowserNotificationPermission().then(() => updateAlertUi());
+      }
+      announceOfficerPresence();
+
+      if (state.sync.presenceTimer) clearInterval(state.sync.presenceTimer);
+      state.sync.presenceTimer = setInterval(() => {
+        announceOfficerPresence();
+      }, 20000);
+
+      const savedFirebase = loadFirebaseConfig();
+      if (savedFirebase) {
+        initFirebaseSync(savedFirebase, false);
+      }
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
